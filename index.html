@@ -1,0 +1,848 @@
+<!DOCTYPE html><html lang="vi" class="light"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Ôn Tập Công Tác Kỹ Sư (Full 300 Câu)</title>    <!-- Tailwind CSS -->    <script src="https://cdn.tailwindcss.com"></script>    <script>        tailwind.config = {            darkMode: 'class',            theme: {                extend: {                    colors: {                        primary: '#4f46e5',                    }                }            }        }    </script>    <!-- Font Awesome Icons & Confetti -->    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>    <style>        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');        body { font-family: 'Lexend', sans-serif; transition: background-color 0.3s, color 0.3s; }        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }        .option-btn { transition: all 0.15s ease-in-out; }        .option-btn:hover:not(:disabled) { transform: translateY(-1px); }    </style></head><body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+    <!-- HEADER / NAVIGATION -->    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-800/90 backdrop-blur border-b border-slate-200 dark:border-slate-700 shadow-sm">        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-500/30">                    <i class="fa-solid fa-book-open"></i>                </div>                <div>                    <h1 class="font-bold text-lg leading-tight text-slate-900 dark:text-white">Nhập Môn Công Tác Kỹ Sư</h1>                    <p class="text-xs text-indigo-600 dark:text-indigo-400 font-medium">Ngân hàng Full 300 câu ôn tập</p>                </div>            </div>
+            <!-- Navigation Links -->            <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-700/50 p-1 rounded-xl">                <button id="nav-dashboard" onclick="switchTab('dashboard')" class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400">                    <i class="fa-solid fa-map-location-dot mr-1.5"></i> Bản đồ chặng                </button>                <button id="nav-exam" onclick="switchTab('exam-setup')" class="px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-indigo-600">                    <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Thi thử                </button>                <button id="nav-search" onclick="switchTab('search')" class="px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-indigo-600">                    <i class="fa-solid fa-magnifying-glass mr-1.5"></i> Tra cứu & Ôn tập                </button>            </nav>
+            <!-- Utility Buttons -->            <div class="flex items-center gap-2">                <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center justify-center">                    <i id="theme-icon" class="fa-solid fa-moon"></i>                </button>                <button onclick="confirmResetData()" title="Xóa lịch sử làm bài" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition flex items-center justify-center">                    <i class="fa-solid fa-rotate-right"></i>                </button>            </div>        </div>
+        <!-- Mobile Bottom Navigation -->        <div class="md:hidden flex border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">            <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="flex-1 py-2.5 text-center text-xs font-semibold text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600">                <i class="fa-solid fa-map-location-dot block text-base mb-0.5"></i> Chặng            </button>            <button onclick="switchTab('exam-setup')" id="m-nav-exam" class="flex-1 py-2.5 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">                <i class="fa-solid fa-stopwatch block text-base mb-0.5"></i> Thi thử            </button>            <button onclick="switchTab('search')" id="m-nav-search" class="flex-1 py-2.5 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">                <i class="fa-solid fa-magnifying-glass block text-base mb-0.5"></i> Tra cứu            </button>        </div>    </header>
+    <!-- MAIN CONTAINER -->    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+        <!-- ================= SECTION 1: DASHBOARD / STAGE MAP ================= -->        <section id="tab-dashboard" class="space-y-6">            <!-- Stats Banner -->            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 flex items-center gap-3">                    <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl font-bold">                        <i class="fa-solid fa-layer-group"></i>                    </div>                    <div>                        <div class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-total-q">300</div>                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Tổng số câu hỏi</div>                    </div>                </div>
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 flex items-center gap-3">                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl font-bold">                        <i class="fa-solid fa-circle-check"></i>                    </div>                    <div>                        <div class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-done-q">0</div>                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Đã hoàn thành</div>                    </div>                </div>
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 flex items-center gap-3">                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl font-bold">                        <i class="fa-solid fa-star"></i>                    </div>                    <div>                        <div class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-bookmark-q">0</div>                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Đã đánh dấu ⭐</div>                    </div>                </div>
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 flex items-center gap-3">                    <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl font-bold">                        <i class="fa-solid fa-circle-xmark"></i>                    </div>                    <div>                        <div class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-wrong-q">0</div>                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Câu hay làm sai</div>                    </div>                </div>            </div>
+            <!-- Marathon Quick Action -->            <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 rounded-2xl p-6 text-white shadow-xl shadow-indigo-500/10 flex flex-col md:flex-row items-center justify-between gap-6">                <div class="space-y-2 text-center md:text-left">                    <span class="bg-white/20 text-white text-xs px-3 py-1 rounded-full font-semibold inline-block">Chế độ Marathon</span>                    <h2 class="text-2xl font-bold">Chinh phục toàn bộ 300 câu hỏi!</h2>                    <p class="text-indigo-100 text-sm max-w-xl">Luyện tập liên tục từ câu 1 đến câu 300 có hiển thị đáp án và giải thích ngay lập tức sau mỗi câu.</p>                </div>                <button onclick="startMarathon()" class="w-full md:w-auto px-6 py-3.5 bg-white text-indigo-700 hover:bg-indigo-50 font-bold rounded-xl shadow-lg transition duration-200 shrink-0">                    <i class="fa-solid fa-play mr-2"></i> Bắt đầu Marathon 🚀                </button>            </div>
+            <!-- Stages Grid (30 Qs per Stage) -->            <div>                <div class="flex items-center justify-between mb-4">                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">🗺️ Danh sách chặng học (~30 câu/chặng)</h3>                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">19 Chặng</span>                </div>                <div id="stages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">                    <!-- Stages dynamically rendered -->                </div>            </div>        </section>
+        <!-- ================= SECTION 2: PRACTICE / QUIZ PLAY ================= -->        <section id="tab-quiz" class="hidden max-w-3xl mx-auto space-y-6">            <!-- Quiz Top Bar -->            <div class="flex items-center justify-between bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700">                <button onclick="switchTab('dashboard')" class="px-3.5 py-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl text-xs font-semibold transition">                    <i class="fa-solid fa-arrow-left mr-1.5"></i> Quay lại                </button>                <div class="text-center">                    <span id="quiz-stage-title" class="font-bold text-sm text-indigo-600 dark:text-indigo-400 block">Chặng 1</span>                    <span id="quiz-progress-text" class="text-xs text-slate-500 dark:text-slate-400">Câu 1 / 30</span>                </div>                <button id="btn-bookmark-current" onclick="toggleBookmarkCurrent()" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700 text-slate-400 hover:text-amber-500 transition flex items-center justify-center">                    <i class="fa-solid fa-star text-lg"></i>                </button>            </div>
+            <!-- Progress Bar -->            <div class="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">                <div id="quiz-progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>            </div>
+            <!-- Question Card -->            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-200/80 dark:border-slate-700 space-y-6">                <div class="flex items-start justify-between gap-3">                    <span id="quiz-q-badge" class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold border border-indigo-200 dark:border-indigo-800">                        Câu 1                    </span>                    <span id="quiz-score-badge" class="text-xs font-bold text-slate-500 dark:text-slate-400">                        Điểm: <span id="quiz-score" class="text-emerald-600 dark:text-emerald-400 font-bold">0</span>                    </span>                </div>
+                <h3 id="quiz-q-text" class="text-lg sm:text-xl font-bold leading-relaxed text-slate-900 dark:text-white">                    Nội dung câu hỏi...                </h3>
+                <!-- Options List -->                <div id="quiz-options" class="space-y-3">                    <!-- Options buttons rendered via JS -->                </div>
+                <!-- Explanation Box -->                <div id="quiz-explanation" class="hidden p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border-l-4 border-indigo-500 space-y-1">                    <div class="font-bold text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400">💡 Chú thích & Đáp án đúng:</div>                    <p id="quiz-explanation-text" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>                </div>            </div>
+            <!-- Bottom Control Buttons -->            <div class="flex items-center justify-between gap-3">                <button id="btn-prev-q" onclick="navigatePractice(-1)" class="px-5 py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-sm transition disabled:opacity-50">                    <i class="fa-solid fa-chevron-left mr-1"></i> Câu trước                </button>                <button id="btn-next-q" onclick="navigatePractice(1)" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow-md transition flex-1 max-w-xs">                    Câu tiếp theo <i class="fa-solid fa-chevron-right ml-1"></i>                </button>            </div>        </section>
+        <!-- ================= SECTION 3: EXAM SETUP & PLAY ================= -->        <section id="tab-exam-setup" class="hidden max-w-xl mx-auto">            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200/80 dark:border-slate-700 space-y-6 text-center">                <div class="w-16 h-16 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl mx-auto font-bold shadow-inner">                    <i class="fa-solid fa-stopwatch"></i>                </div>                <div>                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Chế độ Thi Thử (Kiểm Tra)</h2>                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Hệ thống chọn ngẫu nhiên câu hỏi từ ngân hàng Full 300 câu, tính giờ đếm ngược và chấm điểm tự động.</p>                </div>
+                <div class="space-y-4 text-left">                    <div>                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2 uppercase">Số lượng câu hỏi:</label>                        <select id="exam-q-count" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 font-semibold text-sm">                            <option value="20">20 Câu hỏi</option>                            <option value="40" selected>40 Câu hỏi</option>                            <option value="60">60 Câu hỏi</option>                            <option value="100">100 Câu hỏi</option>                            <option value="541">Toàn bộ 300 câu hỏi</option>                        </select>                    </div>
+                    <div>                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2 uppercase">Thời gian làm bài:</label>                        <select id="exam-time-limit" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 font-semibold text-sm">                            <option value="15">15 Phút</option>                            <option value="30" selected>30 Phút</option>                            <option value="45">45 Phút</option>                            <option value="60">60 Phút</option>                        </select>                    </div>                </div>
+                <button onclick="startExam()" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition duration-200">                    <i class="fa-solid fa-play mr-2"></i> Bắt đầu thi thử ngay                </button>            </div>        </section>
+        <section id="tab-exam-play" class="hidden max-w-3xl mx-auto space-y-6">            <!-- Exam Sticky Header -->            <div class="sticky top-16 z-30 bg-white/95 dark:bg-slate-800/95 backdrop-blur p-4 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-700 flex items-center justify-between">                <div>                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">Đang thi thử</span>                    <span id="exam-progress-counter" class="font-bold text-sm text-indigo-600 dark:text-indigo-400">Câu 1 / 40</span>                </div>
+                <div class="flex items-center gap-2 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-4 py-2 rounded-xl text-rose-600 dark:text-rose-400 font-bold text-sm">                    <i class="fa-solid fa-clock"></i>                    <span id="exam-timer">30:00</span>                </div>
+                <button onclick="confirmSubmitExam()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow transition">                    <i class="fa-solid fa-check mr-1"></i> Nộp bài                </button>            </div>
+            <!-- Exam Question Card -->            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-200/80 dark:border-slate-700 space-y-6">                <span id="exam-q-badge" class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold border border-indigo-200 dark:border-indigo-800 inline-block">                    Câu 1                </span>                <h3 id="exam-q-text" class="text-lg sm:text-xl font-bold leading-relaxed text-slate-900 dark:text-white">Nội dung...</h3>
+                <div id="exam-options" class="space-y-3">                    <!-- Render options -->                </div>            </div>
+            <!-- Exam Navigation & Grid Menu -->            <div class="flex items-center justify-between gap-3">                <button onclick="navigateExam(-1)" class="px-4 py-2.5 bg-slate-200 dark:bg-slate-700 font-bold rounded-xl text-sm">⬅️ Câu trước</button>                <button onclick="openExamGrid()" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-700/80 font-bold rounded-xl text-sm text-indigo-600 dark:text-indigo-400">                    <i class="fa-solid fa-border-all mr-1"></i> Bảng danh sách câu                </button>                <button onclick="navigateExam(1)" class="px-4 py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-sm">Câu tiếp ➡️</button>            </div>        </section>
+        <!-- ================= SECTION 4: SEARCH & QUESTION BANK ================= -->        <section id="tab-search" class="hidden space-y-6">            <!-- Search Control Bar -->            <div class="bg-white dark:bg-slate-800 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 space-y-4">                <div class="relative">                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>                    <input type="text" id="search-input" oninput="filterQuestions()" placeholder="Nhập từ khóa tìm kiếm hoặc số câu (VD: 1, vật chất, Lênin)..." class="w-full pl-11 pr-4 py-3 bg-slate-100 dark:bg-slate-700 border-none rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 font-medium">                </div>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">                    <button onclick="setSearchFilter('all')" id="filter-all" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white">Tất cả (300)</button>                    <button onclick="setSearchFilter('wrong')" id="filter-wrong" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Hay làm sai ❌</button>                    <button onclick="setSearchFilter('bookmark')" id="filter-bookmark" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Đã đánh dấu ⭐</button>                    <button onclick="setSearchFilter('unattempted')" id="filter-unattempted" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Chưa làm ⚪</button>                </div>            </div>
+            <!-- Questions Search Results List -->            <div id="search-results-list" class="space-y-4">                <!-- Search items rendered dynamically -->            </div>        </section>
+    </main>
+    <!-- EXAM RESULT MODAL -->    <div id="modal-exam-result" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto custom-scrollbar">            <div class="w-20 h-20 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-500 flex items-center justify-center text-4xl mx-auto shadow-inner">                🏆            </div>            <div>                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Kết Quả Bài Thi</h2>                <p id="exam-result-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Bạn đã hoàn thành bài kiểm tra!</p>            </div>
+            <div class="grid grid-cols-2 gap-3">                <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">                    <span class="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Điểm số</span>                    <span id="exam-final-score" class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">0/100</span>                </div>                <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">                    <span class="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Tỷ lệ đúng</span>                    <span id="exam-final-percent" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400">0%</span>                </div>            </div>
+            <button onclick="closeResultModal()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition">                Quay lại Trang chủ 🏠            </button>        </div>    </div>
+    <!-- EXAM GRID MODAL -->    <div id="modal-exam-grid" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">            <div class="flex items-center justify-between">                <h3 class="font-bold text-base text-slate-900 dark:text-white">Danh sách câu hỏi thi thử</h3>                <button onclick="closeExamGrid()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>            </div>            <div id="exam-grid-container" class="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto custom-scrollbar p-1">                <!-- Grid buttons -->            </div>            <button onclick="closeExamGrid()" class="w-full py-2.5 bg-slate-200 dark:bg-slate-700 font-bold rounded-xl text-sm">Đóng</button>        </div>    </div>
+    <!-- JAVASCRIPT LOGIC -->    <script>
+        // FULL DATASET ARRAY (1 - 300 QUESTIONS)
+const quizData = [
+    {"id": 1, "q": "Theo sách Nhập môn về kỹ thuật, kỹ thuật được định nghĩa như thế nào?", "o": ["Là một chuỗi hoạt động liên tục, nối tiếp, đổi mới bằng cách đứng trên vai những người đi trước và chính chúng ta trong tương lai", "Là việc nghiên cứu các hiện tượng tự nhiên để tìm ra quy luật vật lý thuần túy", "Là quá trình sản xuất hàng loạt các sản phẩm tiêu dùng bằng dây chuyền tự động", "Là hoạt động quản lý tài chính và nhân sự trong các doanh nghiệp công nghiệp"], "c": 0},
+    {"id": 2, "q": "Theo Theodore Von Karman, sự khác biệt giữa nhà khoa học và kỹ sư là gì?", "o": ["Nhà khoa học làm việc trong phòng thí nghiệm, còn kỹ sư chỉ làm việc tại công trường", "Các nhà khoa học tìm hiểu những cái đã có, còn các kỹ sư tạo ra những cái chưa có", "Nhà khoa học sử dụng toán học, còn kỹ sư chỉ sử dụng kinh nghiệm thực tế", "Nhà khoa học nghiên cứu về sinh học, còn kỹ sư nghiên cứu về cơ khí"], "c": 1},
+    {"id": 3, "q": "Điểm khác biệt chủ yếu trong đối tượng công việc của kỹ sư so với nhà khoa học là gì?", "o": ["Kỹ sư chỉ hỏi \"Tại sao?\" để tìm kiến thức lý thuyết trừu tượng", "Nhà khoa học luôn gắn câu hỏi \"Tại sao?\" với giá thành sản xuất", "Kỹ sư tìm kiếm câu trả lời cho các câu hỏi công nghệ nhưng luôn đi kèm với ứng dụng thực tiễn", "Nhà khoa học chỉ nghiên cứu các hành tinh, không nghiên cứu hóa chất"], "c": 2},
+    {"id": 4, "q": "Theo định nghĩa của ABET, kỹ thuật công nghệ (engineering technology) khác với kỹ thuật ở điểm nào?", "o": ["Nhà công nghệ chỉ học lý thuyết hàn lâm mà không thực hành máy móc", "Nhà công nghệ làm việc với kỹ thuật hiện có để tạo ra sản phẩm tốt cho xã hội, nằm trong phạm vi giữa thợ thủ công và kỹ sư", "Nhà công nghệ có trình độ tiến sĩ cao hơn kỹ sư thiết kế", "Nhà công nghệ không được phép tham gia giám sát sản xuất"], "c": 1},
+    {"id": 5, "q": "Trong một nhà máy sản xuất, chức năng nào của kỹ sư đóng vai trò là cầu nối giữa thử nghiệm và thực tế sản xuất (thường kết hợp với nghiên cứu tạo thành R&D)?", "o": ["Kỹ sư vận hành và bảo trì", "Kỹ sư phát triển", "Kỹ sư bán hàng", "Kỹ sư quản lý nhân sự"], "c": 1},
+    {"id": 6, "q": "Chức năng nào của kỹ sư chịu trách nhiệm sử dụng các mô hình toán học và công cụ tính toán (như truyền nhiệt, cơ học lưu chất, rung động) để cung cấp thông tin cho kỹ sư thiết kế?", "o": ["Kỹ sư thử nghiệm", "Kỹ sư phân tích", "Kỹ sư chế tạo", "Kỹ sư bảo trì"], "c": 1},
+    {"id": 7, "q": "Nhiệm vụ chính của kỹ sư hệ thống là gì?", "o": ["Chỉ thiết kế một chi tiết đơn lẻ của sản phẩm", "Tổng hợp các thành phần, bộ phận thành một sản phẩm hoàn chỉnh, đảm bảo dáng chi tiết hợp lý và đáp ứng yêu cầu thiết kế tổng thể", "Thực hiện bảo trì máy móc định kỳ tại phân xưởng", "Trực tiếp vận hành dây chuyền lắp ráp"], "c": 1},
+    {"id": 8, "q": "Trong mô hình khối lập phương về vị trí của người kỹ sư do Jane Daniels và Richard Grace (ĐH Purdue) xây dựng, 3 cạnh của khối lập phương đại diện cho những yếu tố nào?", "o": ["Tiền lương, trình độ học vấn và thâm niên", "Ngành kỹ thuật tiềm năng, các chức năng công việc và các ngành công nghiệp", "Thời gian làm việc, địa điểm và quy mô công ty", "Nghiên cứu, giảng dạy và quản lý hành chính"], "c": 1},
+    {"id": 9, "q": "Ngành kỹ thuật nông nghiệp tại Việt Nam có 4 chuyên ngành chính là gì?", "o": ["Kỹ thuật năng lượng và máy móc nông nghiệp, Kỹ thuật thủy lợi và hệ thống thoát nước, Kỹ thuật bảo tồn đất và nước, Công nghệ chế biến thực phẩm", "Kỹ thuật cơ khí, Kỹ thuật điện tử, Kỹ thuật xây dựng và Kỹ thuật môi trường", "Kỹ thuật hạt nhân, Kỹ thuật dầu khí, Kỹ thuật y sinh và Kỹ thuật máy tính", "Kỹ thuật hóa học, Kỹ thuật vật liệu, Kỹ thuật khai mỏ và Kỹ thuật kiến trúc"], "c": 0},
+    {"id": 10, "q": "Nhánh lớn nhất trong các ngành kỹ thuật liên quan đến hệ thống truyền thông, máy tính và điều khiển tự động, sản xuất và truyền tải điện năng là ngành nào?", "o": ["Kỹ thuật xây dựng", "Kỹ thuật điện", "Kỹ thuật khai mỏ", "Kỹ thuật vật liệu"], "c": 1},
+    {"id": 11, "q": "Ngành kỹ thuật nào liên quan đến việc phát triển, cải thiện, thực thi và đánh giá các hệ thống tích hợp gồm con người, thiết bị, kiến thức, năng lượng, vật liệu và công nghệ?", "o": ["Kỹ thuật công nghiệp", "Kỹ thuật hàng không vũ trụ", "Kỹ thuật y sinh", "Kỹ thuật dầu khí"], "c": 0},
+    {"id": 12, "q": "Ngành kỹ thuật nào nghiên cứu ứng dụng thành tựu của toán học, vật lý, hóa học, điện tử, tin học vào các vấn đề trong sinh học và y khoa (như MRI, EEG, bộ phận giả)?", "o": ["Kỹ thuật môi trường", "Kỹ thuật y sinh", "Kỹ thuật hóa học", "Kỹ thuật biển và đại dương"], "c": 1},
+    {"id": 13, "q": "Theo sách Nhập môn về kỹ thuật, khi một công ty trong nước bị mua lại bởi một công ty quốc tế, các kỹ sư làm việc tại đó mặc định trở thành gì?", "o": ["Kỹ sư tập sự", "\"Kỹ sư toàn cầu\"", "Kỹ sư tư vấn độc lập", "Kỹ sư nghiên cứu thuần túy"], "c": 1},
+    {"id": 14, "q": "Diễn đàn Hợp tác Kinh tế châu Á – Thái Bình Dương (APEC) được thành lập vào tháng 11 năm 1989 với bao nhiêu thành viên sáng lập?", "o": ["9 thành viên", "12 thành viên", "21 thành viên", "28 thành viên"], "c": 1},
+    {"id": 15, "q": "Hiện nay, APEC có bao nhiêu nền kinh tế thành viên (tính cả Việt Nam)?", "o": ["12 thành viên", "15 thành viên", "21 thành viên", "30 thành viên"], "c": 2},
+    {"id": 16, "q": "Dự án xây dựng nào được sách kỷ lục thế giới công nhận là dự án xây dựng lớn nhất trong lịch sử (bắt đầu vào những năm 1970 tại Ả-rập Xê-út)?", "o": ["Xây dựng kênh đào Panama", "Xây dựng các thành phố Jubail ở Ả-rập Xê-út", "Xây dựng đập thủy điện Hoover", "Xây dựng đường hầm xuyên eo biển Manche"], "c": 1},
+    {"id": 17, "q": "Trong bối cảnh toàn cầu hóa, ngành công nghiệp ô tô Việt Nam đã đánh dấu bước ngoặt mới vào ngày 04/08/2011 khi tập đoàn nào ký kết hợp tác đầu tư chế tạo động cơ với Công ty CP Ô tô Trường Hải (Thaco)?", "o": ["Toyota", "Honda", "Hyundai Motor", "Volkswagen"], "c": 2},
+    {"id": 18, "q": "Theo thực tế được nêu trong Chương 1, thành đạt của một người được quyết định bao nhiêu phần trăm bởi kiến thức chuyên môn (kỹ năng cứng) và bao nhiêu phần trăm bởi kỹ năng mềm?", "o": ["50% kỹ năng cứng, 50% kỹ năng mềm", "75% kỹ năng cứng, 25% kỹ năng mềm", "25% kiến thức chuyên môn, 75% kỹ năng mềm", "90% kiến thức chuyên môn, 10% kỹ năng mềm"], "c": 2},
+    {"id": 19, "q": "Trong danh sách 20 kỹ năng căn bản và quan trọng hàng đầu cho người lao động trong thời đại ngày nay, kỹ năng nào sau đây KHÔNG nằm trong danh sách 20 kỹ năng đó?", "o": ["Kỹ năng học, tự học và học tập suốt đời", "Kỹ năng tư duy sáng tạo và giải quyết vấn đề", "Kỹ năng làm việc nhóm và giao tiếp", "Kỹ năng đầu cơ tài chính ngắn hạn"], "c": 3},
+    {"id": 20, "q": "Khi giao tiếp hiệu quả với người khác, hành động nào sau đây cần TRÁNH?", "o": ["Nhìn thẳng vào mắt người đối diện", "Tập trung vào một vấn đề", "Tỏ ra bồn chồn hoặc có những chuyển động cơ thể khiến bạn bị tách ra khỏi họ", "Phát âm chính xác và sử dụng ngữ pháp thông thường"], "c": 2},
+    {"id": 21, "q": "Chìa khóa để có một thái độ lạc quan tại nơi làm việc là gì?", "o": ["Phớt lờ mọi khó khăn và đẩy việc cho đồng nghiệp", "Giải quyết trở ngại hay thách thức như thế nào khi gặp phải, nghĩ về nó như một cơ hội để làm việc tích cực", "Chỉ nhận những công việc dễ dàng, không có áp lực", "Luôn than phiền về khối lượng công việc gây căng thẳng"], "c": 1},
+    {"id": 22, "q": "Khả năng \"đa năng\" (multitasking) ở công sở hiện đại được hiểu là gì?", "o": ["Làm tất cả mọi việc mà không cần ưu tiên việc nào quan trọng", "Khả năng kiêm nhiệm thêm một số công việc khác, theo dõi tiến trình nhiều dự án cùng lúc và biết lựa chọn ưu tiên việc quan trọng nhất", "Chỉ làm duy nhất một nhiệm vụ cố định suốt nhiều năm", "Từ chối mọi công việc được giao thêm ngoài mô tả công việc"], "c": 1},
+    {"id": 23, "q": "Đâu là điểm khác biệt chính trong vai trò của kỹ sư chế tạo (sản xuất) và kỹ sư vận hành?", "o": ["Kỹ sư chế tạo biến thông số trên bản vẽ thành sản phẩm thực sự, còn kỹ sư vận hành giám sát hiệu suất hoạt động thường xuyên của nhà máy", "Kỹ sư chế tạo chỉ làm việc ở phòng thí nghiệm, còn kỹ sư vận hành chỉ bán hàng", "Kỹ sư vận hành thiết kế bản vẽ chi tiết, còn kỹ sư chế tạo chỉ bảo trì", "Cả hai đều không liên quan đến dây chuyền sản xuất"], "c": 0},
+    {"id": 24, "q": "Trong Chương 1, ngành kỹ thuật nào đóng vai trò thiết kế, kết cấu và khoa học về máy bay và tàu vũ trụ (gồm khí động lực học, đẩy phản lực, kiểm soát không lưu...)?", "o": ["Kỹ thuật cơ khí", "Kỹ thuật hàng không vũ trụ", "Kỹ thuật biển và đại dương", "Kỹ thuật công nghiệp"], "c": 1},
+    {"id": 25, "q": "Theo thống kê của Ban Thư ký WTO tính đến tháng 3 năm 2008, có bao nhiêu hiệp định thương mại khu vực (RTA) được thông báo cho WTO?", "o": ["69 hiệp định", "119 hiệp định", "209 hiệp định", "305 hiệp định"], "c": 2},
+    {"id": 26, "q": "Chức năng nào của kỹ sư gắn gần nhất với chức năng của nhà khoa học, thường yêu cầu học vị tiến sĩ hoặc tối thiểu thạc sĩ?", "o": ["Kỹ sư bán hàng", "Kỹ sư nghiên cứu", "Kỹ sư bảo trì", "Kỹ sư lắp ráp"], "c": 1},
+    {"id": 27, "q": "Theo Chương 1, sinh viên kỹ thuật thường có nhận thức sai lầm nào khi mới bước vào đại học?", "o": ["Cho rằng mình sẽ không phải học các môn thuộc khối khoa học xã hội và ngoại ngữ", "Cho rằng môn toán và vật lý không cần thiết cho kỹ thuật", "Cho rằng kỹ năng mềm quan trọng hơn kiến thức chuyên môn", "Cho rằng thực hành là không cần thiết"], "c": 0},
+    {"id": 28, "q": "Trong ngành kỹ thuật môi trường, kỹ sư môi trường KHÔNG thực hiện nhiệm vụ nào sau đây?", "o": ["Quản lý nước thải và kiểm soát ô nhiễm không khí", "Thiết kế hệ thống cấp nước và xử lý nước thải công nghiệp", "Đánh giá tác động môi trường của các dự án xây dựng", "Thiết kế vi mạch bán dẫn cho điện thoại di động"], "c": 3},
+    {"id": 29, "q": "Khi đối mặt với lời phê bình từ người khác tại nơi làm việc, cách ứng xử đúng đắn của kỹ sư là gì?", "o": ["Phản ứng gay gắt ngay lập tức để bảo vệ cái tôi", "Bỏ ngoài tai mọi nhận xét tiêu cực", "Đón nhận những lời phê bình mang tính xây dựng, giữ thái độ sẵn sàng cải thiện và nhận xét người khác một cách khéo léo, chân thành", "Chỉ trích lại khuyết điểm của người phê bình"], "c": 2},
+    {"id": 30, "q": "Yếu tố nào giúp người lao động đạt được thành công thực sự khi phát triển kỹ năng mềm?", "o": ["Chỉ cần rèn luyện kỹ năng mềm và bỏ qua hoàn toàn kỹ năng cứng", "Biết kết hợp cả kỹ năng mềm và kỹ năng cứng (kiến thức chuyên môn)", "Chỉ cần bằng cấp cao mà không cần giao tiếp", "Làm việc độc lập hoàn toàn, tránh tiếp xúc tập thể"], "c": 1},
+    {"id": 31, "q": "Ba yếu tố chính để thành công trong việc học tập ở bậc đại học là gì?", "o": ["Tiền bạc, quan hệ và may mắn", "Năng lực, thái độ và nỗ lực của bản thân mỗi sinh viên", "Sách giáo khoa đắt tiền, lớp học ít người và đề thi dễ", "Trí nhớ bẩm sinh, học thuộc lòng và học tủ"], "c": 1},
+    {"id": 32, "q": "Tổ chức Giáo dục và Khoa học của Liên hợp quốc (UNESCO) đã xác định \"Bốn trụ cột của học tập đại học\" gồm những nội dung nào?", "o": ["Học để thi, Học để có bằng, Học để kiếm tiền, Học để thăng tiến", "Học để biết (Learning to know), Học để làm (Learning to do), Học để làm người/tồn tại (Learning to be), Học để chung sống/hòa nhập (Learning to live together)", "Học lý thuyết, Học thực hành, Học ngoại ngữ, Học tin học", "Học cá nhân, Học nhóm, Học trực tuyến, Học suốt đời"], "c": 1},
+    {"id": 33, "q": "Theo Chương 2, đặc điểm khác biệt của việc dạy và học theo học chế tín chỉ so với kiểu dạy truyền thống là gì?", "o": ["Lấy người dạy làm trung tâm duy nhất, người học chỉ nghe và chép", "Lấy người học làm trung tâm, phát huy khả năng tự học, tự nghiên cứu và tự chủ thời gian", "Người học không cần làm bài tập hay nghiên cứu tài liệu ở nhà", "Thời khóa biểu được cố định hoàn toàn cho tất cả sinh viên"], "c": 1},
+    {"id": 34, "q": "Trong học chế tín chỉ, ngoài vai trò truyền đạt kiến thức, người dạy có thêm ba vai trò nào sau đây?", "o": ["Giám thị, kế toán và quản lý ký túc xá", "Cố vấn cho quá trình học tập của sinh viên; Tham gia vào quá trình dạy - học; Cũng là người học và là nhà nghiên cứu", "Người ra đề thi độc quyền; Người điểm danh; Người cấp học bổng", "Người soạn giáo trình duy nhất; Người kiểm tra tài chính; Người tuyển dụng"], "c": 1},
+    {"id": 35, "q": "Theo \"Tháp học tập của Edgar Dale\", sau 2 tuần chúng ta có xu hướng nhớ được bao nhiêu phần trăm nếu học bằng phương pháp chủ động như chơi trò mô phỏng thực tế và làm thực tế?", "o": ["10%", "20%", "50%", "90%"], "c": 3},
+    {"id": 36, "q": "Theo Tháp học tập của Edgar Dale, sau 2 tuần con người có xu hướng nhớ được bao nhiêu phần trăm những gì được ĐỌC và những gì được NGHE?", "o": ["10% những gì được đọc và 20% những gì được nghe", "50% những gì được đọc và 70% những gì được nghe", "80% những gì được đọc và 90% những gì được nghe", "5% những gì được đọc và 10% những gì được nghe"], "c": 0},
+    {"id": 37, "q": "Trong quá trình truyền thông tin trên lớp học, hoạt động nào chiếm tỷ lệ thời gian cao nhất trong đời sống hằng ngày (45%)?", "o": ["Viết", "Đọc", "Nói", "Nghe"], "c": 3},
+    {"id": 38, "q": "Quy trình học tập thành công gồm 9 bước (bắt đầu từ ngày đầu tiên của học kỳ) KHÔNG bao gồm bước nào sau đây?", "o": ["Xác định mục tiêu rõ ràng; Lập kế hoạch và sắp xếp thời gian hợp lý", "Áp dụng phương pháp đọc hiệu quả và ghi chú bằng sơ đồ tư duy", "Chỉ học dồn vào đêm trước ngày thi để nhớ ngắn hạn", "Áp dụng lý thuyết vào thực hành hiệu quả; Tăng tốc cho kỳ thi; Đi thi"], "c": 2},
+    {"id": 39, "q": "Trong phương pháp học tập", "o": ["S.P.I.R.E, chữ \"E\" (Evaluate) mang ý nghĩa gì?A. Đọc lướt nhanh toàn bộ giáo trình", "Mở rộng, ước đoán những phần bản thân sinh viên đang học sẽ giúp ích gì trong bài kiểm tra và tự đặt ví dụ, tự trả lời", "Nghe giảng thụ động trên lớp", "Chép lại nguyên văn bài giảng của thầy cô"], "c": 1},
+    {"id": 40, "q": "Theo Chương 2, đọc sách hiệu quả dựa trên việc tập hợp các từ khóa (chiếm khoảng 20% lượng từ trong sách) có thể giúp tiết kiệm bao nhiêu phần trăm thời gian học mà vẫn nhớ và hiểu bài nhiều hơn?", "o": ["20%", "50%", "80%", "95%"], "c": 2},
+    {"id": 41, "q": "Phương pháp đọc hiệu quả SQ3R (do Francis Pleasant Robinson giới thiệu năm 1946) là viết tắt của 5 bước nào theo đúng thứ tự?", "o": ["Survey (Khảo sát) – Question (Đặt câu hỏi) – Read (Đọc) – Recite (Thuật lại) – Review (Xem lại)", "Study (Học) – Quiz (Kiểm tra) – Read (Đọc) – Remember (Nhớ) – Repeat (Lặp lại)", "Search (Tìm kiếm) – Question (Hỏi) – Write (Viết) – Read (Đọc) – Relax (Thư giãn)", "Scan (Quét) – Quote (Trích dẫn) – Recite (Đọc thuộc) – Review (Ôn) – Record (Ghi âm)"], "c": 0},
+    {"id": 42, "q": "Trong bước \"Đặt câu hỏi\" của phương pháp SQ3R, sinh viên thường sử dụng kỹ thuật nào để tạo khung sườn câu hỏi cho nội dung đọc?", "o": ["Kỹ thuật 5W3H (What – Where – When – Why – Who – How – How long – How many)", "Kỹ thuật 4P (Product – Price – Place – Promotion)", "Kỹ thuật SWOT", "Kỹ thuật DMAIC"], "c": 0},
+    {"id": 43, "q": "Theo nghiên cứu được nêu trong bước \"Thuật lại\" (Recite) của SQ3R, nếu không tiến hành thuật lại, con người có xu hướng quên đến bao nhiêu phần trăm nội dung đã đọc sau hai tuần lễ?", "o": ["20%", "50%", "80%", "95%"], "c": 2},
+    {"id": 44, "q": "Công cụ ghi chú hiệu quả bằng Sơ đồ tư duy (Mind Map) do ai phát minh và có ưu điểm nổi bật nào?", "o": ["Edgar Dale; giúp ghi chép nguyên văn từng câu từ trái sang phải", "Tony Buzan; giúp tận dụng từ khóa, tiết kiệm thời gian và sử dụng cả hai bán cầu não cùng một lúc", "Edward de Bono; giúp phân chia công việc nhóm", "Francis Robinson; giúp đọc nhanh 100 trang/phút"], "c": 1},
+    {"id": 45, "q": "Theo khảo sát trong Chương 2, có đến bao nhiêu phần trăm sinh viên ghi chú theo kiểu truyền thống (ghi thành từng câu từ trái sang phải)?", "o": ["25%", "50%", "75%", "95%"], "c": 3},
+    {"id": 46, "q": "Trong 5 bước ghi nhớ hiệu quả dành cho từ khóa, bước thứ 3 là gì?", "o": ["Xác định từ khóa giúp nhớ từng ý chính", "Chuyển từ khóa thành hình ảnh tượng trưng", "Kết hợp tất cả các hình ảnh thành một câu chuyện hết sức nghịch lý và hài hước", "Vẽ lại diễn biến của câu chuyện ra giấy"], "c": 2},
+    {"id": 47, "q": "Khi học bài trên lớp, sinh viên KHÔNG nên làm điều nào sau đây để tránh bị phân tán?", "o": ["Ngồi ở vị trí có thể thấy rõ thầy cô và màn hình", "Ngồi gần cửa sổ hoặc cạnh cửa ra vào", "Ghi chú bằng sơ đồ tư duy và hình ảnh có ý nghĩa", "Đặt câu hỏi cho thầy cô khi chưa hiểu rõ"], "c": 1},
+    {"id": 48, "q": "Phương pháp học dùng thẻ ghi chú (Flashcard) giúp sinh viên đạt được lợi ích gì?", "o": ["Biết chính xác mình nắm vững vấn đề đến đâu, dễ dàng mang theo để tự kiểm tra mọi lúc mọi nơi", "Thay thế hoàn toàn việc đến lớp nghe giảng", "Giúp học thuộc lòng mà không cần hiểu bản chất", "Chỉ dùng được cho môn ngoại ngữ, không dùng được cho môn kỹ thuật"], "c": 0},
+    {"id": 49, "q": "Theo Chương 2, khi thành lập nhóm học tập, số lượng thành viên lý tưởng nhất cho mỗi nhóm là bao nhiêu để hoạt động đạt hiệu quả cao?", "o": ["2 đến 3 thành viên", "5 đến 8 thành viên", "15 đến 20 thành viên", "Càng đông càng tốt (trên 30 người)"], "c": 1},
+    {"id": 50, "q": "Trong khi làm bài thi trắc nghiệm, sinh viên nên áp dụng chiến lược nào sau đây?", "o": ["Chọn ngay phương án đầu tiên thấy quen mắt mà không cần đọc hết các lựa chọn", "Dành toàn bộ thời gian cho một câu hỏi khó ngay đầu đề thi", "Đọc kỹ câu hỏi, đưa ra câu trả lời trước rồi đọc hết tất cả các lựa chọn, áp dụng phương pháp loại trừ và phân chia thời gian hợp lý", "Bỏ trống toàn bộ các câu không chắc chắn"], "c": 2},
+    {"id": 51, "q": "Theo cuộc khảo sát thực hiện tại Trường Đại học Yale (Mỹ) năm 1980 và kiểm chứng năm 1995 về việc xác định mục tiêu, nhóm sinh viên nào có thu nhập cao gấp 10 lần tổng thu nhập của 97% sinh viên còn lại?", "o": ["Nhóm 84% sinh viên không có mục tiêu hay kế hoạch nào", "Nhóm 13% sinh viên có mục tiêu nhưng không viết ra giấy", "Nhóm 3% sinh viên có mục tiêu rõ ràng được viết ra giấy và có kế hoạch thực hiện cụ thể", "Nhóm sinh viên chỉ tập trung vào hoạt động giải trí"], "c": 2},
+    {"id": 52, "q": "Trong tiêu chuẩn SMART để xác định mục tiêu, chữ \"M\" (Measurable) và chữ \"A\" (Achievable) có nghĩa là gì?", "o": ["Mơ hồ và Áp lực", "Có thể đo lường được và Có thể đạt được (với nguồn lực sẵn có)", "May mắn và An toàn", "Mở rộng và Ấn tượng"], "c": 1},
+    {"id": 53, "q": "Trong bảng ma trận ưu tiên công việc (UT1, UT2, UT3, UT4) của mục Quản lý thời gian hiệu quả, những việc thuộc nhóm UT2 (Không khẩn cấp nhưng hướng đến mục tiêu) gồm những việc nào?", "o": ["Làm bài tập ở nhà sát hạn, chuẩn bị bài kiểm tra gấp", "Đọc sách trước giờ học, lập sơ đồ tư duy, chuẩn bị bài thi từ sớm, tập thể dục mỗi ngày", "Trả lời tin nhắn, email, xem ti vi", "Lướt mạng Internet, nói chuyện điện thoại, đi chơi"], "c": 1},
+    {"id": 54, "q": "Theo bảng phân bổ thời gian hợp lý trong Chương 2, sinh viên nên dành phần lớn thời gian (khoảng 60%) cho nhóm công việc nào để đạt thành công bền vững?", "o": ["Nhóm UT1 (Khẩn cấp, hướng đến mục tiêu)", "Nhóm UT2 (Không khẩn cấp, hướng đến mục tiêu)", "Nhóm UT3 (Khẩn cấp, không hướng đến mục tiêu)", "Nhóm UT4 (Không khẩn cấp, không hướng đến mục tiêu)"], "c": 1},
+    {"id": 55, "q": "Nếu trung bình một ngày sinh viên lãng phí 6 giờ đồng hồ (chiếm 1/4 ngày) và sống đến 80 tuổi, tổng thời gian lãng phí trong cuộc đời là bao nhiêu?", "o": ["5 năm", "10 năm", "20 năm", "30 năm"], "c": 2},
+    {"id": 56, "q": "Công thức tính Chỉ số thông minh IQ được giới thiệu trong mục 2.5 của Chương 2 là gì?", "o": ["IQ = (AR / AM) × 100", "IQ = (AM / AR) × 100 (trong đó AM là tuổi khôn, AR là tuổi thực)", "IQ = AM × AR", "IQ = (AM + AR) / 2"], "c": 1},
+    {"id": 57, "q": "Chỉ số nào sau đây biểu thị khả năng vượt qua nghịch cảnh, bất hạnh, trở ngại để đạt đến thành công?", "o": ["Chỉ số EQ (Emotion Quotient)", "Chỉ số CQ (Creative Quotient)", "Chỉ số AQ (Adversity Quotient)", "Chỉ số SQ (Social Quotient)"], "c": 2},
+    {"id": 58, "q": "Hai công cụ hữu ích nhất để làm việc, học tập và nghiên cứu mà sinh viên cần nắm rõ theo lời khuyên ở mục 2.5 là gì?", "o": ["Ngoại ngữ và tin học", "Âm nhạc và hội họa", "Kế toán và luật pháp", "Thể thao và nhiếp ảnh"], "c": 0},
+    {"id": 59, "q": "Trong phương pháp \"Mười phút mỗi ngày để kết hợp tất cả với nhau\" nhằm luyện đọc nhanh, mục tiêu tốc độ lật giở sách được khuyến khích đạt tới là bao nhiêu?", "o": ["10 trang trong một phút", "30 trang trong một phút", "100 trang trong một phút trở lên", "5 trang trong một phút"], "c": 2},
+    {"id": 60, "q": "Theo định nghĩa của Tổ chức Y tế Thế giới (WHO, 1947) được trích dẫn trong Chương 2, sức khỏe là gì?", "o": ["Chỉ là trạng thái cơ thể không có bệnh hoạn hay thương tật", "Sự hoàn toàn thoải mái về thể chất, tinh thần và xã hội chứ không chỉ là không có bệnh hoạn hay thương tật", "Khả năng làm việc 16 giờ mỗi ngày không nghỉ", "Chỉ cần có cơ bắp khỏe mạnh"], "c": 1},
+    {"id": 61, "q": "Theo Chương 3, đặc điểm cơ bản nhất của một dự án về mặt thời gian là gì?", "o": ["Dự án kéo dài vô thời hạn", "Dự án mang tính chất giới hạn về thời gian, có thời điểm bắt đầu và thời điểm phải kết thúc", "Dự án chỉ diễn ra trong một ngày duy nhất", "Dự án không cần xác định thời điểm kết thúc"], "c": 1},
+    {"id": 62, "q": "Khoảng thời gian từ khi bắt đầu đến khi kết thúc dự án được gọi là gì?", "o": ["Chu kỳ sản phẩm", "Khung thời gian của dự án", "Đường găng dự án", "Thời gian dự trữ"], "c": 1},
+    {"id": 63, "q": "Việc lập kế hoạch cho một dự án gồm bao nhiêu bước cơ bản theo trình tự trong mục 3.2?", "o": ["3 bước", "5 bước", "7 bước", "10 bước"], "c": 1},
+    {"id": 64, "q": "Trong 5 bước lập kế hoạch cho dự án, Bước 1 là gì?", "o": ["Xác định các cột mốc cho dự án", "Tổ chức các công việc trong dự án", "Thiết lập các thông tin chung của dự án", "Xác định thời gian cho từng công việc"], "c": 2},
+    {"id": 65, "q": "Nội dung nào KHÔNG thuộc phần \"Thiết lập các thông tin chung của dự án\" (Bước 1)?", "o": ["Tên dự án, mục đích dự án và kết quả mong đợi", "Nhóm thành viên và vai trò của từng thành viên", "Thông tin ảnh hưởng đến kế hoạch", "Vẽ chi tiết sơ đồ Gantt và tính toán ngân sách từng tuần"], "c": 3},
+    {"id": 66, "q": "Trong Bước 2 (Lập danh sách các công việc cho dự án), tại sao một danh sách chỉ ghi chung chung như \"Lập kế hoạch, Thiết kế, Thực hiện, Chuyển giao\" lại không thực sự hữu ích?", "o": ["Vì nó quá dài dòng", "Vì nó quá chung chung, không giúp duy trì trách nhiệm từng thành viên, xác định nguồn lực chi tiết và kiểm soát tiến độ", "Vì không thể viết bằng tiếng Việt", "Vì chỉ dùng được cho dự án xây dựng"], "c": 1},
+    {"id": 67, "q": "Cột mốc (Milestone) trong quản lý dự án phục vụ hai mục tiêu chính nào?", "o": ["Tăng chi phí dự án và giảm số lượng thành viên", "Đánh dấu việc hoàn thành một mục tiêu ngắn hạn (khích lệ tinh thần) và giúp theo dõi tiến độ để kịp thời điều phối nguồn lực", "Thay thế hoàn toàn bản báo cáo cuối kỳ", "Kéo dài thời gian thực hiện dự án"], "c": 1},
+    {"id": 68, "q": "Cách tốt nhất để xác định chính xác hơn thời gian cho từng công việc trong Bước 4 là gì?", "o": ["Ước lượng ngẫu nhiên một con số lớn", "Chia nhỏ công việc ra thành các công việc thành phần càng chi tiết, cụ thể càng tốt rồi đối chiếu với tổng thời gian", "Hỏi ý kiến người không liên quan đến dự án", "Chỉ tính thời gian làm việc, không cần dự trù thời gian dự phòng"], "c": 1},
+    {"id": 69, "q": "Khi xác định thời gian đặt hàng thiết bị cho dự án sinh viên, lời khuyên thực tế được đưa ra ở mục 3.4.1 là gì?", "o": ["Đặt hàng vào ngày cuối cùng trước khi bảo vệ đồ án", "Đặt hàng để kế hoạch nhận hàng sớm hơn ít nhất một tuần so với thời gian cần dùng đến (tạo thời gian dự trữ)", "Không cần tính thời gian vận chuyển vào kế hoạch", "Chờ đến khi có tiền tài trợ mới lập kế hoạch mua hàng"], "c": 1},
+    {"id": 70, "q": "Công cụ lập kế hoạch dự án nào giúp xác định \"đường găng\" (critical path) — chuỗi công việc quyết định tổng thời gian ngắn nhất để hoàn thành dự án?", "o": ["Biểu đồ Pareto", "Sơ đồ PERT", "Sơ đồ tư duy", "Bảng phân tích QFD"], "c": 1},
+    {"id": 71, "q": "Trong bước \"Tổ chức các công việc trong dự án\" (Bước 5), việc xác định mối quan hệ và trình tự thực hiện các công việc tương tự như việc nào sau đây của sinh viên?", "o": ["Chọn câu lạc bộ ngoại khóa", "Lập kế hoạch học tập các môn tiên quyết và môn học song hành trong chương trình đào tạo", "Đăng ký ở ký túc xá", "Tìm việc làm thêm"], "c": 1},
+    {"id": 72, "q": "Việc phân bổ công việc cho các cá nhân trong nhóm dự án nên được thực hiện dựa trên cơ sở nào?", "o": ["Bốc thăm ngẫu nhiên", "Kinh nghiệm, khả năng, sự quan tâm của từng cá nhân và đảm bảo phân bổ đồng đều giữa các thành viên", "Giao toàn bộ công việc khó cho một người duy nhất", "Chỉ phân công sau khi dự án đã kết thúc"], "c": 1},
+    {"id": 73, "q": "Khi lập tài liệu cho dự án (mục 3.4.4), thời điểm nào là tốt nhất để thực hiện?", "o": ["Đợi đến tuần cuối cùng trước khi kết thúc dự án mới viết toàn bộ tài liệu", "Lập tài liệu theo tiến trình dự án, gắn liền với các cột mốc đã định", "Chỉ lập tài liệu nếu giảng viên yêu cầu vào ngày bảo vệ", "Không cần lập tài liệu nếu dự án đã thành công"], "c": 1},
+    {"id": 74, "q": "Trong các nhiệm vụ của thành viên nhóm dự án, ai là người chủ trì các hoạt động, theo dõi tiến trình tương ứng với các cột mốc và điều phối công việc bị chậm?", "o": ["Người mua hàng", "Quản lý tài chính", "Chủ nhiệm dự án", "Người đại diện ngoại giao"], "c": 2},
+    {"id": 75, "q": "Phần mềm quản lý dự án phổ biến nhất được giới thiệu trong Chương 3 (hỗ trợ sơ đồ Gantt, PERT, điều độ, quản lý tiến độ và chi phí) là gì?", "o": ["Adobe Photoshop", "Microsoft Project", "AutoCAD", "CorelDRAW"], "c": 1},
+    {"id": 76, "q": "Người quản lý tài chính trong nhóm dự án có nhiệm vụ chính là gì?", "o": ["Mua sắm toàn bộ nguyên vật liệu", "Hoạch định ngân sách ngay từ đầu, phân bổ tài chính cho các hạng mục và theo dõi chi phí thực tế so với ngân sách", "Liên hệ khách hàng để báo cáo tiến độ kỹ thuật", "Viết toàn bộ báo cáo thí nghiệm"], "c": 1},
+    {"id": 77, "q": "Khi xác định thời gian cho công việc lần đầu tiên nhóm thực hiện, nhóm dự án cần lưu ý điều gì?", "o": ["Thời gian thực tế thường ngắn hơn nhiều so với dự kiến", "Sẽ tốn thêm thời gian làm quen với quy định, công cụ, thiết bị nên tổng thời gian thường dài hơn suy nghĩ ban đầu", "Không cần tính thời gian làm quen công cụ", "Nên bỏ qua bước ước lượng thời gian"], "c": 1},
+    {"id": 78, "q": "Với dự án của sinh viên, kế hoạch thực hiện thường được lập theo đơn vị thời gian nào để dễ kiểm tra tiến trình?", "o": ["Theo thập kỷ", "Theo năm", "Theo tuần, dựa trên số giờ các thành viên có thể dành cho dự án", "Theo từng giây"], "c": 2},
+    {"id": 79, "q": "Nếu một công việc trong dự án kéo dài qua nhiều tuần, nhóm nên xử lý như thế nào?", "o": ["Để mặc đến tuần cuối cùng mới kiểm tra một lần", "Chia nhỏ công việc ra theo từng tuần để kiểm tra và theo dõi tiến độ, tránh tình trạng trì trệ khó đuổi kịp", "Hủy bỏ công việc đó khỏi dự án", "Không cần đưa vào sơ đồ Gantt"], "c": 1},
+    {"id": 80, "q": "Trong sơ đồ phân chia công việc của dự án (Hình 3.1), cấu trúc phân rã công việc được tổ chức theo dạng nào?", "o": ["Dạng vòng tròn khép kín không có thứ tự", "Phân rã theo cấu trúc cây: từ Dự án -> Các nhóm công việc -> Các công việc chi tiết (1.1, 1.2...)", "Liệt kê ngẫu nhiên không phân nhóm", "Chỉ có một cấp duy nhất"], "c": 1},
+    {"id": 81, "q": "Ai có thể là nguồn cung cấp dữ liệu hữu ích giúp nhóm liệt kê đầy đủ danh sách công việc trong Bước 2?", "o": ["Thầy hướng dẫn, bạn học, đối tác, khách hàng hoặc các bên liên quan đã từng làm dự án tương tự", "Chỉ riêng trưởng nhóm tự nghĩ ra", "Người không biết gì về kỹ thuật", "Không cần tham khảo ai cả"], "c": 0},
+    {"id": 82, "q": "Tại sao những người tham gia dự án thường hay trì hoãn công việc khi thấy vẫn còn thời gian dự trữ?", "o": ["Vì họ thích làm việc vào phút chót", "Vì họ quên rằng thời gian dự trữ là để dự phòng cho các rủi ro phát sinh bất ngờ; nếu dùng hết sớm thì khi có rủi ro sẽ vỡ kế hoạch", "Vì thời gian dự trữ không có tác dụng gì", "Vì dự án không có cột mốc"], "c": 1},
+    {"id": 83, "q": "Công cụ nào dưới đây là biểu đồ thanh ngang thể hiện lịch trình thực hiện các công việc theo thời gian?", "o": ["Sơ đồ Gantt", "Biểu đồ Pareto", "Sơ đồ xương cá", "Bảng FRDPARRC"], "c": 0},
+    {"id": 84, "q": "Trong các yếu tố nguồn lực của dự án, 4 nguồn lực thường được nhắc đến ở phần Giới thiệu Chương 3 là gì?", "o": ["Con người, tài chính, thiết bị và nguyên liệu", "Thời tiết, địa lý, văn hóa và ngôn ngữ", "Quảng cáo, tiếp thị, bán hàng và bảo hành", "Bằng sáng chế, bản quyền, nhãn hiệu và thương hiệu"], "c": 0},
+    {"id": 85, "q": "Lập tài liệu theo tiến trình dự án giúp ích gì khi có sự thay đổi đối tác hoặc thành viên nhóm?", "o": ["Làm mất toàn bộ dữ liệu cũ", "Giúp việc lập tài liệu dễ dàng hơn, không bị thiếu hụt thông tin hoặc giảm chất lượng khi bàn giao", "Tăng gấp đôi khối lượng công việc vào cuối dự án", "Không có tác dụng gì đối với thành viên mới"], "c": 1},
+    {"id": 86, "q": "Theo Chương 4, quá trình thiết kế kỹ thuật đầy đủ được trình bày gồm bao nhiêu giai đoạn?", "o": ["5 giai đoạn", "7 giai đoạn", "10 giai đoạn", "12 giai đoạn"], "c": 2},
+    {"id": 87, "q": "Trong Giai đoạn 1 (Xác định vấn đề cần giải quyết), nhóm thiết kế bắt đầu bằng 3 câu hỏi cốt lõi nào?", "o": ["Bao nhiêu tiền? Ở đâu? Khi nào?", "Vấn đề hay nhu cầu cần thiết kế là gì (What)? Ai cần nhu cầu (Who)? Tại sao cần nhu cầu (Why)?", "Ai sản xuất? Ai bán hàng? Ai bảo trì?", "Dùng phần mềm gì? Vật liệu gì? Màu sắc gì?"], "c": 1},
+    {"id": 88, "q": "Theo Chương 4, giai đoạn nào được coi là quan trọng nhất trong quá trình thiết kế (nhằm thu thập dữ liệu về người sử dụng và các giải pháp hiện có)?", "o": ["Giai đoạn 1: Xác định vấn đề", "Giai đoạn 3: Tìm kiếm và thu thập dữ liệu", "Giai đoạn 6: Chế tạo mô hình thử nghiệm", "Giai đoạn 9: Đưa sản phẩm ra thị trường"], "c": 1},
+    {"id": 89, "q": "Trong Giai đoạn 4 (Đề xuất các ý tưởng, giải pháp), phương pháp động não (Brainstorming) do ai đề xuất vào năm 1963?", "o": ["Tony Buzan", "Osborn", "Edward de Bono", "Pareto"], "c": 1},
+    {"id": 90, "q": "Nguyên tắc quan trọng nhất trong quá trình động não (Brainstorming) ở Giai đoạn 4 là gì?", "o": ["Chỉ ghi nhận các ý tưởng hoàn hảo, loại bỏ ngay các ý tưởng nghe có vẻ vô lý", "Phê bình gay gắt các ý tưởng không khả thi ngay khi vừa nêu ra", "Ghi nhận tất cả các ý tưởng (dù vô lý hay hợp lý), không đánh giá, phê bình hay thành kiến với người đưa ra ý tưởng", "Chỉ cho phép trưởng nhóm phát biểu ý kiến"], "c": 2},
+    {"id": 91, "q": "Trong phương pháp \"6 – 3 – 5\" ở Giai đoạn 4, có 6 người tham gia viết 3 ý tưởng trên một tờ giấy và chuyển qua các thành viên 5 lần (mỗi lần thêm 1 ý tưởng). Tổng cộng có thể tạo ra bao nhiêu ý tưởng?", "o": ["18 ý tưởng", "54 ý tưởng", "90 ý tưởng", "108 ý tưởng"], "c": 3},
+    {"id": 92, "q": "Trong bảng FRDPARRC dùng để tổ chức ý tưởng giải pháp ở Giai đoạn 4, các chữ cái FR, DP, A, R, R, C lần lượt có nghĩa là gì?", "o": ["Các yêu cầu chức năng (FR) – Các thông số thiết kế (DP) – Phân tích (A) – Tài liệu tham khảo (R) – Rủi ro (R) – Biện pháp khắc phục (C)", "Tài chính (FR) – Nhân sự (DP) – Quảng cáo (A) – Doanh thu (R) – Lợi nhuận (R) – Chi phí (C)", "Vật liệu (FR) – Gia công (DP) – Lắp ráp (A) – Kiểm tra (R) – Đóng gói (R) – Vận chuyển (C)", "Thiết kế (FR) – Chế tạo (DP) – Thử nghiệm (A) – Sửa chữa (R) – Bán hàng (R) – Bảo hành (C)"], "c": 0},
+    {"id": 93, "q": "Trong Giai đoạn 5 (Phân tích các ý tưởng, giải pháp và thiết kế sơ bộ), nhóm thiết kế thường chọn lại khoảng bao nhiêu ý tưởng khả thi từ danh sách ban đầu để xem xét tiếp?", "o": ["1 ý tưởng duy nhất", "3 đến 5 ý tưởng", "20 đến 30 ý tưởng", "Giữ nguyên tất cả 100% ý tưởng"], "c": 1},
+    {"id": 94, "q": "Trong Giai đoạn 6 (Chế tạo mô hình thử nghiệm, kiểm tra kết quả), loại mô hình nào sử dụng máy tính (như CAD) để tạo hình ảnh 3D, khung dây, bản vẽ hình chiếu trước khi xây dựng mô hình vật lý?", "o": ["Mô hình toán học", "Mô hình máy tính", "Mô hình tỉ lệ", "Sơ đồ hoặc đồ thị"], "c": 1},
+    {"id": 95, "q": "Mô hình có kích thước nhỏ hơn so với sản phẩm thật (như mô hình con đập, đường cao tốc, ô tô nguyên mẫu) được gọi là gì?", "o": ["Mô hình toán học", "Mô hình tỉ lệ", "Mô hình phần mềm", "Mô hình trừu tượng"], "c": 1},
+    {"id": 96, "q": "Trong Giai đoạn 7 (Ra quyết định chế tạo), công cụ nào được sử dụng để đánh giá định lượng từng tiêu chí hoạt động (như chi phí, độ an toàn, độ tin cậy...) của các giải pháp khả thi?", "o": ["Bảng quyết định (Ma trận quyết định)", "Biểu đồ tần suất", "Thư báo (Memo)", "Sơ đồ PERT"], "c": 0},
+    {"id": 97, "q": "Theo Bảng 4.3 (Ví dụ bảng ma trận quyết định) trong Chương 4, tổng điểm của mỗi phương án được tính bằng cách nào?", "o": ["Cộng trực tiếp các trọng số lại với nhau", "Lấy điểm đánh giá của từng tiêu chí nhân với trọng số tương ứng của tiêu chí đó, rồi cộng tất cả lại", "Chia điểm đánh giá cho trọng số", "Lấy điểm cao nhất trừ đi điểm thấp nhất"], "c": 1},
+    {"id": 98, "q": "Ở Giai đoạn 8 (Báo cáo, trao đổi thông tin về sản phẩm), mục đích chính của việc lập đầy đủ báo cáo và đặc tính kỹ thuật sản phẩm là gì?", "o": ["Để cất giữ trong kho lưu trữ", "Để các nhóm liên quan (sản xuất, bán hàng, pháp lý, khách hàng tiềm năng) hiểu rõ chi tiết sản phẩm trước khi đưa vào sản xuất hàng loạt", "Để thay thế cho giai đoạn thử nghiệm", "Để giảm chi phí thiết kế ban đầu"], "c": 1},
+    {"id": 99, "q": "Trong Giai đoạn 9 (Đưa sản phẩm ra thị trường), đại diện bộ phận nào chịu trách nhiệm xử lý các vấn đề về bằng sáng chế, bảo hiểm và phân tích bảo hộ rủi ro?", "o": ["Đại diện kỹ thuật", "Đại diện doanh nghiệp (tiếp thị, bán hàng)", "Luật sư và nhân viên hỗ trợ pháp lý", "Công nhân lắp ráp"], "c": 2},
+    {"id": 100, "q": "Tại sao Giai đoạn 9 được xem là cơ hội cuối cùng để sửa đổi hoặc chấm dứt một dự án?", "o": ["Vì chưa có nhân sự tham gia", "Vì tại thời điểm này chi phí bắt đầu tăng đáng kể trước khi sản xuất và thương mại hóa hàng loạt", "Vì chưa có bản vẽ kỹ thuật", "Vì sản phẩm đã hết vòng đời"], "c": 1},
+    {"id": 101, "q": "Trong Giai đoạn 10 (Kiểm tra, đánh giá sản phẩm sau khi bán ra thị trường), sản phẩm mới lúc này được coi là gì?", "o": ["Một ý tưởng sơ khai", "Một sản phẩm trong dòng sản phẩm tổng thể của công ty, cần đánh giá hiệu năng, doanh thu, chi phí, lợi nhuận và lập báo cáo đánh giá", "Một mô hình tỉ lệ", "Một tài liệu tham khảo nội bộ"], "c": 1},
+    {"id": 102, "q": "Trong ví dụ áp dụng quá trình thiết kế 10 giai đoạn (mục 4.3), công ty kỹ thuật ABC và Tập đoàn XYZ hợp tác giải quyết bài toán gì?", "o": ["Thiết kế động cơ ô tô điện", "Phát triển hệ thống an ninh điện tử mới (nhận diện võng mạc) để xác nhận giao dịch ngân hàng cho máy rút tiền tự động (ATM)", "Thiết kế tòa nhà chọc trời chống động đất", "Chế tạo thiết bị lọc nước biển"], "c": 1},
+    {"id": 103, "q": "Trong Giai đoạn 1 của bài toán thiết kế, để xác định vấn đề một cách rõ ràng và thỏa mãn yêu cầu khách hàng, nhóm thiết kế cần thực hiện ba công việc nào?", "o": ["Vẽ 3D, mua vật liệu và quảng cáo", "Thu thập dữ liệu từ khách hàng; Phân tích dữ liệu để xác định thông tin cốt lõi; Ra quyết định có cần thiết kế mới hay không", "Tuyển nhân sự, vay vốn và xây nhà máy", "Nộp đơn xin cấp bằng sáng chế, in hướng dẫn sử dụng và bán hàng"], "c": 1},
+    {"id": 104, "q": "Khi chọn vấn đề cho dự án thiết kế kỹ thuật ở Giai đoạn 1, điều kiện nào giúp đề tài có nền tảng tốt để phân tích?", "o": ["Chỉ chọn vấn đề chưa từng có ai nghiên cứu hoặc viết tài liệu", "Nên có ít nhất ba nguồn thông tin đã được viết về đề tài này cũng như các sản phẩm tương tự để phân tích", "Không cần quan tâm đến thời gian cho phép", "Chỉ dựa vào cảm tính cá nhân"], "c": 1},
+    {"id": 105, "q": "Trong Giai đoạn 6 (Thử nghiệm mô hình), câu hỏi nào sau đây KHÔNG phải là ví dụ về nội dung thử nghiệm sản phẩm?", "o": ["Xuất hiện hư hỏng và dự đoán tuổi thọ của sản phẩm?", "Các bộ phận có thể được tái chế (môi trường) và có an toàn cho người tiêu dùng?", "Độ tin cậy và chất lượng đồng đều qua các giai đoạn sản xuất?", "Giám đốc công ty thích màu sắc nào nhất?"], "c": 3},
+    {"id": 106, "q": "Trong Giai đoạn 4 (Đề xuất ý tưởng, giải pháp), khi tiến hành động não nhóm, bước \"Loại bỏ các ý tưởng giống nhau và chọn ba ý tưởng tiềm năng\" nằm ở vị trí nào trong 9 bước tiến hành?", "o": ["Bước 1 và Bước 2", "Bước 4 và Bước 5", "Bước 8 và Bước 9", "Không nằm trong quy trình động não"], "c": 2},
+    {"id": 107, "q": "Trong thành phần của một nhóm thiết kế kỹ thuật thông thường (trang 138, Chương 4), thành viên nào KHÔNG thường nằm trong danh sách này?", "o": ["Kỹ sư thiết kế sản phẩm, Kỹ sư cơ khí, Kỹ sư điện, Kỹ sư sản xuất", "Kỹ sư phần mềm, Kỹ thuật viên đồ họa, Kỹ sư vật liệu, Kỹ sư quản lý chất lượng", "Đại diện bán hàng, Quản lý sản phẩm", "Bác sĩ phẫu thuật thẩm mỹ"], "c": 3},
+    {"id": 108, "q": "Trong Bảng 4.2 (Bảng quyết định chọn phương án thiết kế), nếu Giải pháp #1 đạt 63 điểm, Giải pháp #2 đạt 72 điểm, Giải pháp #3 đạt 84 điểm (trên tổng 100 điểm lý tưởng), đội ngũ lãnh đạo nên làm gì?", "o": ["Bắt buộc chọn Giải pháp #1 vì điểm thấp nhất", "Xem xét theo đuổi Giải pháp #3 vì tốt hơn so với các giải pháp khác, hoặc có thể yêu cầu bắt đầu quy trình mới / loại bỏ tất cả nếu chưa đạt yêu cầu", "Cộng điểm cả 3 giải pháp lại", "Chọn ngẫu nhiên một giải pháp"], "c": 1},
+    {"id": 109, "q": "Trong Giai đoạn 3 (Tìm kiếm và thu thập dữ liệu), thông tin thu thập ở giai đoạn này khác với Giai đoạn 1 ở điểm nào?", "o": ["Chỉ thu thập thông tin về giá cổ phiếu công ty", "Là các thông tin liên quan đến công nghệ và thông tin về ưu nhược điểm của sản phẩm hiện có nhằm tạo ra sản phẩm vượt trội về công nghệ, giá thành hợp lý", "Chỉ hỏi ý kiến người thân trong gia đình", "Không cần tìm hiểu các vấn đề pháp lý và môi trường"], "c": 1},
+    {"id": 110, "q": "Trong Giai đoạn 5 (Phân tích các ý tưởng, giải pháp và thiết kế sơ bộ), ai là người đóng vai trò quan trọng hơn các thành viên còn lại trong việc phân tích tính khả thi?", "o": ["Nhân viên tiếp thị", "Các kỹ sư (nhờ sự am hiểu về toán học, khoa học và các nguyên tắc kỹ thuật nói chung)", "Nhân viên kế toán", "Khách hàng vãng lai"], "c": 1},
+    {"id": 111, "q": "Trong Giai đoạn 6, \"Sơ đồ hoặc đồ thị\" dùng để làm gì trong quá trình phát triển và thử nghiệm sản phẩm?", "o": ["Để trang trí cho hộp đựng sản phẩm", "Là công cụ hình dung trên máy tính hoặc trên giấy các chức năng cơ bản hoặc các tính năng của một phần hoặc sản phẩm cụ thể", "Để thay thế hoàn toàn mô hình toán học và mô hình máy tính", "Chỉ dùng trong giai đoạn bán hàng"], "c": 1},
+    {"id": 112, "q": "Trong Giai đoạn 8 (Báo cáo, trao đổi thông tin về sản phẩm), giao tiếp có vai trò gì nếu các thành viên trong nhóm không thuyết phục được ý tưởng của họ với phần còn lại của tổ chức?", "o": ["Không ảnh hưởng gì đến dự án", "Có khả năng nhiều giải pháp tốt có thể bị bỏ qua", "Sản phẩm sẽ tự động được đưa vào sản xuất ngay", "Chi phí sản xuất sẽ giảm một nửa"], "c": 1},
+    {"id": 113, "q": "Trong Giai đoạn 9 (Đưa sản phẩm ra thị trường), nhóm \"Đại diện doanh nghiệp\" tham gia vào giai đoạn này bao gồm những ai?", "o": ["Cán bộ nhân sự, Nhân viên tài chính, Người mua (sắm vật liệu), Nhân viên tiếp thị – quảng cáo và Người bán hàng", "Chỉ có kỹ sư cơ khí và kỹ sư điện", "Chỉ có công nhân vận hành máy tiện", "Chỉ có khách hàng mua lẻ"], "c": 0},
+    {"id": 114, "q": "Trong ví dụ bài toán đặt ra (mục 4.3) về máy rút tiền tự động (ATM), phương pháp xác nhận giao dịch hiện nay gặp nhiều vấn đề gian lận là gì?", "o": ["Quét võng mạc mắt", "Dùng dãy số nhận dạng cá nhân (PIN) và thẻ truy cập bảo mật", "Nhận diện giọng nói", "Nhận diện khuôn mặt 3D"], "c": 1},
+    {"id": 115, "q": "Trong mục 4.2 (Giai đoạn 1), ví dụ về chiếc đàn guitar (Ví dụ 1) xác định câu hỏi \"WHO\" (Ai cần nhu cầu) và \"WHAT\" (Mục tiêu) là gì?", "o": ["WHO: Nghệ sĩ chuyên nghiệp; WHAT: Thiết kế dây đàn không bao giờ đứt", "WHO: Những người mới tập chơi đàn guitar gặp khó khăn khi căng chỉnh dây đàn; WHAT: Thiết kế hệ thống giúp dễ dàng căng chỉnh dây đàn và giữ ổn định trong một tuần", "WHO: Nhà sản xuất gỗ; WHAT: Giảm giá thành thùng đàn", "WHO: Giáo viên âm nhạc; WHAT: Tăng âm lượng đàn guitar"], "c": 1},
+    {"id": 116, "q": "Theo Chương 6, tại sao kỹ năng làm việc theo nhóm ngày càng trở nên quan trọng đối với người kỹ sư?", "o": ["Vì kỹ sư hiện nay phải giải quyết các vấn đề cực kỳ phức tạp, hợp tác đa quốc gia và cần rút ngắn thời gian đưa sản phẩm ra thị trường", "Vì các công ty muốn giảm số lượng nhân viên kỹ thuật", "Vì một người kỹ sư không được phép tự làm bất kỳ công việc nào", "Vì làm việc nhóm không cần đến kiến thức chuyên môn"], "c": 0},
+    {"id": 117, "q": "Theo số liệu dẫn chứng trong mục 6.1.1, một chiếc máy bay Boeing 747 có khoảng bao nhiêu chi tiết và cần bao nhiêu thời gian công để thiết kế?", "o": ["200 chi tiết, 1 tuần công", "10 ngàn chi tiết, 1 tháng công", "5 triệu chi tiết và cần tới 3 triệu ngày công để thiết kế", "500 chi tiết, 1 năm công"], "c": 2},
+    {"id": 118, "q": "Bài báo của Business Week được trích dẫn trong mục 6.1.3 nhận định điều gì về tốc độ đưa sản phẩm mới ra thị trường?", "o": ["Nếu giảm 1/3 thời gian đưa sản phẩm ra thị trường, doanh nghiệp sẽ nhân gấp 3 lần lợi nhuận và gia tăng 3 lần tốc độ tăng trưởng", "Đưa sản phẩm ra thị trường càng chậm thì lợi nhuận càng cao", "Tốc độ đưa sản phẩm ra thị trường không ảnh hưởng đến doanh thu", "Kỹ thuật đồng thời làm kéo dài thời gian đưa sản phẩm ra thị trường"], "c": 0},
+    {"id": 119, "q": "Kỹ thuật nào được sử dụng rộng rãi hiện nay để thực hiện song song các bước thiết kế, chế tạo mẫu, mua nguyên vật liệu và sản xuất nhằm rút ngắn thời gian đưa sản phẩm ra thị trường?", "o": ["Kỹ thuật tuần tự truyền thống", "Kỹ thuật đồng thời (kết hợp CAD/CAM, tạo mẫu nhanh, chia sẻ dữ liệu)", "Kỹ thuật làm việc đơn lẻ", "Kỹ thuật sản xuất thủ công"], "c": 1},
+    {"id": 120, "q": "Theo Chương 6, trong quá trình phát triển của một nhóm thường trải qua 4 giai đoạn theo trình tự nào?", "o": ["Giai đoạn ổn định hóa -> Giai đoạn xung đột -> Giai đoạn hình thành -> Giai đoạn hoạt động trôi chảy", "Giai đoạn hình thành -> Giai đoạn xung đột -> Giai đoạn ổn định hóa -> Giai đoạn hoạt động trôi chảy", "Giai đoạn hoạt động trôi chảy -> Giai đoạn hình thành -> Giai đoạn xung đột -> Giai đoạn ổn định hóa", "Giai đoạn xung đột -> Giai đoạn ổn định hóa -> Giai đoạn hình thành -> Giai đoạn kết thúc"], "c": 1},
+    {"id": 121, "q": "Yêu cầu nào sau đây thuộc nhóm \"Yêu cầu đối với trưởng nhóm\" trong mục 6.7?", "o": ["Không cần lập kế hoạch nguồn lực", "Tập trung vào mục tiêu, là người xây dựng nhóm, lập kế hoạch và sử dụng hiệu quả nguồn lực, tổ chức họp hiệu quả, giao tiếp hiệu quả và thúc đẩy chất lượng", "Tự làm hết toàn bộ công việc thay cho các thành viên", "Chỉ trích các thành viên trước tập thể khi có sai sót"], "c": 1},
+    {"id": 122, "q": "Vai trò trọng tâm nhất của người trưởng nhóm là gì?", "o": ["Trực tiếp làm mọi công việc kỹ thuật chi tiết", "Quản lý nhóm, giữ tầm nhìn, định hướng và kết nối các thành viên hướng tới mục tiêu chung", "Chỉ ghi chép biên bản họp", "Đứng ngoài quan sát không tham gia điều hành"], "c": 1},
+    {"id": 123, "q": "Có hai phong cách lãnh đạo chính được trình bày ở mục 6.8 là gì?", "o": ["Phong cách độc đoán và phong cách tự do", "Phong cách lãnh đạo định hướng vào công việc và phong cách lãnh đạo định hướng vào con người", "Phong cách lãnh đạo ngắn hạn và phong cách lãnh đạo dài hạn", "Phong cách lãnh đạo cá nhân và phong cách lãnh đạo tập thể"], "c": 1},
+    {"id": 124, "q": "Đặc điểm của phong cách lãnh đạo định hướng vào công việc là gì?", "o": ["Tập trung vào việc hoàn thành mục tiêu và công việc đề ra; thích lập kế hoạch, xác định nội dung kỹ càng, giao việc, đặt tiêu chuẩn và theo dõi kết quả chặt chẽ", "Chỉ quan tâm đến cảm xúc cá nhân mà bỏ qua tiến độ công việc", "Không bao giờ đặt ra tiêu chuẩn hay thời hạn hoàn thành", "Giao toàn quyền quyết định mà không kiểm tra kết quả"], "c": 0},
+    {"id": 125, "q": "Đặc điểm của phong cách lãnh đạo định hướng vào con người là gì?", "o": ["Chỉ chú trọng kỷ luật cứng nhắc, không quan tâm đến tâm tư thành viên", "Có tính cách nồng ấm, hỗ trợ thành viên, phát triển mối quan hệ, tôn trọng cảm xúc và nhạy cảm với nhu cầu của các thành viên", "Không cần họp nhóm định kỳ", "Tách biệt hoàn toàn với các thành viên khác"], "c": 1},
+    {"id": 126, "q": "Để lãnh đạo nhóm thành công, người trưởng nhóm cần áp dụng phong cách lãnh đạo như thế nào?", "o": ["Chỉ dùng duy nhất phong cách định hướng vào công việc", "Chỉ dùng duy nhất phong cách định hướng vào con người", "Phối hợp cả hai phong cách lãnh đạo với một tỷ lệ thích hợp, vừa định hướng công việc vừa tạo môi trường làm việc tốt", "Thay đổi trưởng nhóm mỗi tuần một lần"], "c": 2},
+    {"id": 127, "q": "Nếu trưởng nhóm nghiêng về phong cách định hướng vào con người, các thành viên trong nhóm cần hỗ trợ trưởng nhóm điều gì để tạo môi trường cân bằng?", "o": ["Làm việc chậm lại", "Hỗ trợ những việc liên quan đến quản trị công việc và kế hoạch", "Chỉ tập trung vào các hoạt động vui chơi", "Phản đối mọi kế hoạch của trưởng nhóm"], "c": 1},
+    {"id": 128, "q": "Trong Bảng 6.1 (Bảng đánh giá hoạt động nhóm), các tiêu chí đánh giá thành viên bao gồm những yếu tố nào?", "o": ["Mức độ tham gia; Tinh thần trách nhiệm; Có năng lực nhóm cần; Sáng tạo, năng động; Nhân cách", "Tuổi tác; Chiều cao; Thu nhập gia đình; Ngoại ngữ; Sở thích cá nhân", "Số lượng bạn bè; Thời gian ngủ; Điểm thi đầu vào; Phương tiện đi lại; Nơi ở", "Chỉ đánh giá dựa trên điểm thi cuối kỳ"], "c": 0},
+    {"id": 129, "q": "Theo Bảng 6.2 (Đánh giá mức độ đóng góp của từng cá nhân), nếu giai đoạn thiết kế chiếm 20% khối lượng, thực hiện 50%, viết hướng dẫn 10%, viết báo cáo 10%, làm PowerPoint 10%, thì tổng mức đóng góp của một thành viên A thực hiện 10% thiết kế, 30% thực hiện, 100% viết hướng dẫn, 100% viết báo cáo và 0% PowerPoint là bao nhiêu?", "o": ["30%", "33%", "37%", "45%"], "c": 2},
+    {"id": 130, "q": "Trong mục 6.6 (hoạt động thành viên nhóm), tại sao cần cẩn thận với \"ấn tượng ban đầu\" khi chọn thành viên hoặc đánh giá đồng đội?", "o": ["Vì người mới đầu tỏ ra rất giỏi nhưng sau đó có thể đóng góp không nhiều, trong khi người lúc đầu không xuất sắc lại có thể đóng góp rất nhiều cho thành tích nhóm", "Vì ấn tượng ban đầu luôn chính xác 100%", "Vì không nên thay đổi đánh giá về bất kỳ ai", "Vì người nói nhiều luôn là người làm việc hiệu quả nhất"], "c": 0},
+    {"id": 131, "q": "Tại sao hãng Chrysler (năm 1991 trên tờ USA Today) chuyển từ sản xuất từng bước riêng lẻ sang làm việc theo nhóm?", "o": ["Để giảm số lượng kỹ sư thiết kế", "Để xe hơi có chất lượng cao hơn, giá thành thấp hơn, thời gian giao hàng ngắn hơn và tăng khả năng cạnh tranh", "Để kéo dài thời gian thiết kế mẫu xe mới", "Để tách biệt bộ phận tiếp thị khỏi bộ phận sản xuất"], "c": 1},
+    {"id": 132, "q": "Theo mục 6.1.2, yếu tố hợp tác quốc tế đòi hỏi kỹ sư hiện đại phải làm gì?", "o": ["Chỉ làm việc với đồng hương trong cùng một thành phố", "Phối hợp với các nhóm ở nhiều nước qua phương tiện điện tử, hiểu biết về kinh tế và môi trường kinh doanh quốc tế", "Tránh làm việc với các công ty đa quốc gia", "Chỉ sử dụng ngôn ngữ địa phương"], "c": 1},
+    {"id": 133, "q": "Trong một nhóm làm việc hiệu quả, khi có thành viên gặp khó khăn hoặc bất đồng, thái độ phù hợp của các thành viên khác là gì?", "o": ["Đổ lỗi cho cá nhân đó và tách họ ra khỏi nhóm", "Kiên nhẫn, hỗ trợ, tôn trọng và cùng tìm giải pháp hướng tới mục tiêu chung của nhóm", "Bỏ mặc để trưởng nhóm tự giải quyết một mình", "Phê bình gay gắt để thể hiện quyền lực"], "c": 1},
+    {"id": 134, "q": "Nhờ áp dụng kỹ thuật đồng thời và CAD/CAM, thời gian đưa một mẫu xe hơi mới ra thị trường tại Mỹ đã thay đổi như thế nào (mục 6.1.3)?", "o": ["Tăng từ 3 năm lên 5 năm", "Giảm từ 5 năm xuống còn dưới 3 năm", "Giữ nguyên ở mức 10 năm", "Giảm từ 1 năm xuống còn 1 tháng"], "c": 1},
+    {"id": 135, "q": "Trong hoạt động nhóm, việc \"đánh giá thành tích bản thân và thành tích của nhóm\" khi gặp thất bại cần thực hiện như thế nào?", "o": ["Quên ngay thất bại đó và không nhắc lại", "Phân tích nguyên nhân thất bại để rút kinh nghiệm và đóng góp hết khả năng cho sự tiến bộ của nhóm", "Đổ toàn bộ trách nhiệm cho trưởng nhóm", "Giải tán nhóm ngay lập tức"], "c": 1},
+    {"id": 136, "q": "Theo mức điểm đánh giá trong Bảng 6.1 (thang điểm 1 đến 5), mức điểm 5 và mức điểm 1 tương ứng với ý nghĩa nào?", "o": ["5 – Không bao giờ; 1 – Luôn luôn đúng", "5 – Luôn luôn đúng; 1 – Không bao giờ", "5 – Hiếm khi; 1 – Thường đúng", "5 – Đôi khi; 1 – Luôn luôn đúng"], "c": 1},
+    {"id": 137, "q": "Trong một nhóm lý tưởng (mục 6.7), quyền lãnh đạo nên được thực hiện như thế nào?", "o": ["Chỉ một mình trưởng nhóm chịu trách nhiệm, thành viên không cần quan tâm", "Mọi thành viên đều tham gia vào việc lãnh đạo nhóm thông qua việc hỗ trợ trưởng nhóm, xây dựng nhóm, lập kế hoạch và giao tiếp hiệu quả", "Không cần có trưởng nhóm chính thức", "Chỉ những người lớn tuổi nhất mới được phát biểu"], "c": 1},
+    {"id": 138, "q": "Nếu trưởng nhóm nghiêng về phong cách định hướng vào công việc, các thành viên cần làm gì để tạo sự cân bằng?", "o": ["Cần cân bằng bằng phong cách định hướng vào con người (quan tâm, gắn kết, hỗ trợ tinh thần)", "Tiếp tục gây áp lực công việc lên nhau", "Bỏ qua các cuộc họp nhóm", "Chỉ làm việc cá nhân tại nhà"], "c": 0},
+    {"id": 139, "q": "Khi đánh giá mức độ đóng góp của cá nhân trong nhóm (Bảng 6.2), kết quả đánh giá này dùng để làm gì?", "o": ["Để đảm bảo công bằng trong việc ghi nhận công sức và cho điểm từng thành viên trong nhóm", "Để loại bỏ thành viên có điểm thấp nhất khỏi trường học", "Để tăng khối lượng công việc cho người làm ít", "Không có giá trị trong học phần đồ án"], "c": 0},
+    {"id": 140, "q": "Trong kỹ thuật đồng thời, các bộ phận như tiếp thị, sản xuất, mua hàng tham gia vào dự án từ giai đoạn nào?", "o": ["Chỉ sau khi sản phẩm đã bán ra thị trường", "Tham gia ngay từ khâu thiết kế", "Chỉ tham gia khi có sự cố kỹ thuật", "Không cần tham gia vào quá trình phát triển sản phẩm"], "c": 1},
+    {"id": 141, "q": "Theo Chương 7, \"vấn đề\" được phân loại theo độ khó giải quyết gồm những loại nào?", "o": ["Vấn đề ngắn hạn và vấn đề dài hạn", "Vấn đề đơn giản (xác định rõ, lặp lại, một nguyên nhân duy nhất) và vấn đề phức tạp (không xác định rõ, độc nhất, nhiều nguyên nhân đồng thời)", "Vấn đề cá nhân và vấn đề xã hội", "Vấn đề lý thuyết và vấn đề thực hành"], "c": 1},
+    {"id": 142, "q": "Trong phương pháp \"Sáu chiếc mũ tư duy\" (Six Thinking Hats) của Edward de Bono, chiếc mũ nào đại diện cho sự đánh giá khách quan, dựa trên những dữ kiện và số liệu có sẵn?", "o": ["Mũ đỏ", "Mũ trắng", "Mũ đen", "Mũ vàng"], "c": 1},
+    {"id": 143, "q": "Trong phương pháp Sáu chiếc mũ tư duy, khi đội Mũ đỏ, người đánh giá sẽ xem xét vấn đề dựa trên yếu tố nào?", "o": ["Dữ liệu thống kê chính xác", "Trực giác và cảm xúc của bản thân cũng như phản ứng cảm xúc của người khác", "Các rủi ro và điểm yếu tiêu cực", "Quy trình tổ chức cuộc họp"], "c": 1},
+    {"id": 144, "q": "Trong phương pháp Sáu chiếc mũ tư duy, chức năng của Mũ đen và Mũ vàng lần lượt là gì?", "o": ["Mũ đen: Sáng tạo; Mũ vàng: Cảm xúc", "Mũ đen: Góc nhìn tiêu cực, thận trọng, e dè (tìm nguyên nhân thất bại, rủi ro); Mũ vàng: Suy nghĩ một cách tích cực, lạc quan (thấy lợi ích, cơ hội)", "Mũ đen: Kiểm soát tiến trình họp; Mũ vàng: Đưa ra dữ kiện khách quan", "Mũ đen: Khách quan; Mũ vàng: Bi quan"], "c": 1},
+    {"id": 145, "q": "Trong phương pháp Sáu chiếc mũ tư duy, chiếc mũ nào tượng trưng cho sự sáng tạo (tìm giải pháp mới) và chiếc mũ nào do chủ tọa đội để kiểm soát tiến trình cuộc họp?", "o": ["Mũ xanh lá cây (sáng tạo) và Mũ xanh dương (kiểm soát tiến trình)", "Mũ trắng (sáng tạo) và Mũ đỏ (kiểm soát tiến trình)", "Mũ vàng (sáng tạo) và Mũ đen (kiểm soát tiến trình)", "Mũ đỏ (sáng tạo) và Mũ xanh lá cây (kiểm soát tiến trình)"], "c": 0},
+    {"id": 146, "q": "Phương pháp lập bản đồ tư duy (Mind Map) được Tony Buzan phát triển vào năm nào?", "o": ["1946", "1963", "1970", "1980"], "c": 2},
+    {"id": 147, "q": "Triển khai chức năng chất lượng (QFD — Quality Function Deployment) thường được minh họa bằng mô hình gì và gồm mấy vùng chính trong ví dụ Hình 7.10?", "o": ["Ngôi nhà chất lượng (House of Quality), gồm 7 vùng", "Tháp nhu cầu, gồm 5 tầng", "Cây quyết định, gồm 3 nhánh", "Biểu đồ tròn, gồm 4 phần"], "c": 0},
+    {"id": 148, "q": "Trong ma trận mối quan hệ (Vùng 3) của sơ đồ QFD, các giá trị số 9, 3, 1 và ô trống biểu thị điều gì?", "o": ["9: quan hệ chặt chẽ/mạnh; 3: quan hệ vừa phải; 1: quan hệ kém/yếu; Ô trống: hoàn toàn không có quan hệ", "9: không có quan hệ; 3: quan hệ yếu; 1: quan hệ mạnh", "9: chi phí cao; 3: chi phí trung bình; 1: chi phí thấp", "Số lượng nhân viên tham gia từng công đoạn"], "c": 0},
+    {"id": 149, "q": "Trong sơ đồ QFD, Vùng 1 và Vùng 2 lần lượt dùng để nhập thông tin gì?", "o": ["Vùng 1: Thông số kỹ thuật; Vùng 2: Giá bán sản phẩm", "Vùng 1: Các yêu cầu của khách hàng (kèm mức độ quan trọng từ 1 đến 9); Vùng 2: Các thông số kỹ thuật của sản phẩm", "Vùng 1: Ngân sách dự án; Vùng 2: Danh sách đối thủ cạnh tranh", "Vùng 1: Rủi ro; Vùng 2: Biện pháp khắc phục"], "c": 1},
+    {"id": 150, "q": "Trong sơ đồ QFD, Vùng 4 (phần mái của ngôi nhà chất lượng) thể hiện điều gì?", "o": ["Mối quan hệ tương tác giữa các thông số kỹ thuật với nhau (hỗ trợ hoặc xung đột)", "Lịch sử hình thành công ty", "Bảng lương nhân viên", "Quy trình đóng gói sản phẩm"], "c": 0},
+    {"id": 151, "q": "Một lưu ý quan trọng khi sử dụng công cụ Biểu đồ tần suất (Histogram) là gì?", "o": ["Chỉ sử dụng biểu đồ tần suất khi có dữ liệu rời rạc không liên quan", "Sử dụng biểu đồ tần suất khi có dữ liệu liên tục; các cột thẳng đứng phải vẽ tiếp xúc nhau", "Không cần ghi nhãn cho trục tung và trục hoành", "Phân bố hai hoặc đa mốt luôn là dấu hiệu của sai lệch nguyên nhân phổ biến"], "c": 1},
+    {"id": 152, "q": "Theo mục 7.4.7, khi phân tích biểu đồ tần suất có dấu hiệu bất thường trong sản xuất, chúng ta KHÔNG nên vội làm điều gì?", "o": ["Không nên kiểm tra máy móc", "Không nên vội cho rằng con người là nguyên nhân đặc biệt (vì trong hầu hết trường hợp con người không phải là nguyên nhân đặc biệt; trong sản xuất nên tập trung vào máy móc trước)", "Không nên thu thập thêm dữ liệu", "Không nên tính giá trị trung bình"], "c": 1},
+    {"id": 153, "q": "Biểu đồ Pareto (mục 7.4.8) gắn liền với nguyên tắc nào và có điểm đặc trưng gì trên đường biểu thị phần trăm tích lũy?", "o": ["Nguyên tắc \"số ít quan trọng – số nhiều đáng kể\"; tìm điểm gãy nơi độ dốc đường tích lũy thay đổi", "Nguyên tắc bình đẳng tuyệt đối giữa mọi nguyên nhân", "Nguyên tắc 5W3H", "Chỉ vẽ đường thẳng nằm ngang"], "c": 0},
+    {"id": 154, "q": "Kỹ thuật nhóm danh định (Nominal Group Technique) do ai phát triển đầu tiên và dùng để làm gì?", "o": ["Delbecq và Van de Ven; dùng để giải quyết vấn đề theo nhóm thông qua bỏ phiếu kín/xếp hạng nhằm đảm bảo tiếng nói bình đẳng cho mọi thành viên", "Osborn; dùng để vẽ sơ đồ tư duy cá nhân", "Tony Buzan; dùng để kiểm soát chất lượng sản phẩm", "Edgar Dale; dùng để đo lường khả năng ghi nhớ"], "c": 0},
+    {"id": 155, "q": "Khi nào nên ưu tiên sử dụng kỹ thuật nhóm danh định thay cho kỹ thuật động não thông thường?", "o": ["Khi tất cả thành viên đã quá quen thuộc và đồng thuận hoàn toàn", "Khi các thành viên chưa quen nhau, có thành viên suy nghĩ tốt hơn trong im lặng, khi đối đầu với vấn đề nhạy cảm/tranh cãi hoặc cần tiếng nói bình đẳng", "Khi chỉ có 1 người làm việc", "Khi không cần ra quyết định cuối cùng"], "c": 1},
+    {"id": 156, "q": "Trong các nhóm công cụ, kỹ thuật thống kê được liệt kê ở mục 7.4.1 (nhóm g), công cụ nào KHÔNG thuộc nhóm này?", "o": ["Phân tích ANOVA và biểu đồ kiểm soát", "Phân tích hồi quy và đo năng lực quá trình", "DMAIC và kiểm định ý nghĩa thống kê", "Phương pháp SQ3R"], "c": 3},
+    {"id": 157, "q": "Trong các bước xây dựng biểu đồ Pareto (Hình 7.17), các cột tần suất được sắp xếp theo thứ tự nào?", "o": ["Ngẫu nhiên", "Từ cao nhất đến thấp nhất (từ trái sang phải), riêng mục \"Khác\" đặt ở cuối cùng", "Từ thấp nhất đến cao nhất", "Theo thứ tự bảng chữ cái"], "c": 1},
+    {"id": 158, "q": "Nhược điểm của kỹ thuật nhóm danh định khi so sánh với động não thông thường là gì?", "o": ["Không đảm bảo tính bình đẳng giữa các thành viên", "Yêu cầu chuẩn bị chu đáo trước khi họp và giảm cơ hội thảo luận, tạo ý tưởng tự phát", "Không thể xếp hạng được các giải pháp", "Luôn bị chi phối bởi người nói to nhất"], "c": 1},
+    {"id": 159, "q": "Công cụ Biểu đồ nhân quả (còn gọi là biểu đồ xương cá) dùng để làm gì trong giải quyết vấn đề?", "o": ["Phân tích và tìm ra các nguyên nhân gốc rễ dẫn đến một vấn đề/kết quả", "Lập lịch trình thời gian theo tuần", "Tính toán chi phí đầu tư tài chính", "Vẽ bản vẽ kỹ thuật 3D"], "c": 0},
+    {"id": 160, "q": "Trong biểu đồ tần suất, một phân bố có dạng gần như phân bố chuẩn (hình chuông) là dấu hiệu của điều gì?", "o": ["Quá trình chủ yếu có sự hiện diện của sai lệch do nguyên nhân phổ biến (ổn định)", "Máy móc đang bị hỏng nghiêm trọng", "Dữ liệu bị nhập sai hoàn toàn", "Có sự can thiệp thô bạo của nguyên nhân đặc biệt"], "c": 0},
+    {"id": 161, "q": "Theo mục 7.1.2, giải quyết vấn đề trong kỹ thuật thường được áp dụng khi nào?", "o": ["Chỉ khi sản phẩm hoặc quá trình đã hỏng hoàn toàn", "Cả khi sản phẩm/quá trình bị hỏng để sửa chữa lẫn trước khi hư hỏng để phòng ngừa (tiên đoán, phân tích và làm dịu vấn đề tiềm tàng)", "Chỉ áp dụng trong lĩnh vực tâm lý học", "Chỉ áp dụng sau khi công ty phá sản"], "c": 1},
+    {"id": 162, "q": "Hai bước đầu tiên người kỹ sư cần thực hiện trong quy trình giải quyết vấn đề (mục 7.2) là gì?", "o": ["Hành động ngay lập tức và báo cáo sau", "Nhận diện đúng vấn đề cần giải quyết và xác định đúng những nguyên nhân tạo ra vấn đề đó", "Mua thiết bị mới và tuyển thêm nhân sự", "Vẽ biểu đồ Pareto trước khi biết vấn đề là gì"], "c": 1},
+    {"id": 163, "q": "Trong kỹ thuật nhóm danh định, sự khác biệt so với bỏ phiếu truyền thống là gì?", "o": ["Chỉ lấy ý kiến của trưởng nhóm", "Sử dụng phương pháp kiểm đếm (cho điểm, xếp hạng 1, 2, 3, 4...) để ý kiến của tất cả mọi người đều được lưu tâm tới", "Không cho phép thành viên giải thích ngắn gọn về giải pháp của mình", "Phải bỏ phiếu công khai bằng giơ tay"], "c": 1},
+    {"id": 164, "q": "Khi nào nguyên tắc \"số ít quan trọng – số nhiều đáng kể\" của biểu đồ Pareto KHÔNG còn hiệu lực rõ ràng?", "o": ["Khi biểu đồ Pareto trông phẳng hoặc dốc nhẹ (không có cột nào cao khác đáng kể so với các cột khác)", "Khi có một cột chiếm tới 80% tổng tần suất", "Khi dữ liệu được thu thập chính xác", "Khi biểu đồ được vẽ bằng Excel"], "c": 0},
+    {"id": 165, "q": "Trong bảng QFD (Vùng 7), giá trị hệ số tầm quan trọng tuyệt đối của một thông số kỹ thuật được tính như thế nào?", "o": ["Cộng tất cả các mức độ quan trọng của yêu cầu khách hàng", "Nhân mỗi hệ số tương quan (9, 3, 1) của thông số kỹ thuật với hệ số tầm quan trọng của yêu cầu khách hàng tương ứng, rồi cộng các cột tương ứng lại", "Chia hệ số tương quan cho số lượng khách hàng", "Lấy giá trị lớn nhất trong ma trận"], "c": 1},
+    {"id": 166, "q": "Theo Chương 8, mỗi người giao tiếp kỹ thuật có thể đóng ba vai trò chính nào?", "o": ["Tác giả của một tài liệu; Thành viên của một nhóm dự án; Một nguồn thông tin cho những người bên trong và bên ngoài tổ chức", "Giám đốc điều hành; Kế toán trưởng; Nhân viên bảo vệ", "Người thiết kế đồ họa; Người in ấn; Người phát hành", "Thợ cơ khí; Thợ điện; Thợ xây dựng"], "c": 0},
+    {"id": 167, "q": "Theo khảo sát năm 2004 của Hội đồng Tuyển sinh Đại học Cao đẳng (Mỹ), có gần một nửa các công ty lớn tại Mỹ đề nghị hoặc yêu cầu đào tạo viết cho nhân viên chưa có kỹ năng viết tốt với chi phí lên tới bao nhiêu?", "o": ["90 USD / 1 nhân viên", "900 USD / 1 nhân viên", "9.000 USD / 1 nhân viên", "50 USD / 1 nhân viên"], "c": 1},
+    {"id": 168, "q": "Theo khảo sát của tổ chức Plain English Network (Mỹ) năm 2002 với 1000 người sử dụng lao động lớn nhất, bao nhiêu phần trăm cho rằng nhân viên phải có kỹ năng giao tiếp tốt để thăng tiến?", "o": ["50%", "75%", "85%", "96%"], "c": 3},
+    {"id": 169, "q": "Tám thước đo sự xuất sắc trong giao tiếp kỹ thuật (mục 8.1.5) bao gồm những tiêu chí nào?", "o": ["Trung thực, rõ ràng, tin cậy, toàn diện, dễ truy cập, ngắn gọn, hình thức chuyên nghiệp và đúng đắn", "Dài dòng, phức tạp, bí ẩn, hoa mỹ, chủ quan, thiếu dẫn chứng, tùy tiện và vội vàng", "Chỉ cần đúng ngữ pháp, không cần trung thực hay rõ ràng", "Chỉ cần nhiều hình ảnh màu sắc bắt mắt"], "c": 0},
+    {"id": 170, "q": "Theo mục 8.1.5, thước đo nào được coi là quan trọng nhất của sự xuất sắc trong giao tiếp kỹ thuật?", "o": ["Ngắn gọn", "Trung thực", "Hình thức chuyên nghiệp", "Dễ truy cập"], "c": 1},
+    {"id": 171, "q": "Việc lập kế hoạch biên soạn tài liệu kỹ thuật thường chiếm khoảng bao nhiêu phần tổng thời gian viết?", "o": ["Dưới 5%", "Hơn một phần ba tổng thời gian viết", "90% tổng thời gian viết", "Không cần lập kế hoạch trước khi viết"], "c": 1},
+    {"id": 172, "q": "Ba nhóm độc giả trong phân tích đối tượng giao tiếp (mục 8.3.3) gồm những nhóm nào?", "o": ["Độc giả trẻ, độc giả trung niên, độc giả cao tuổi", "Nhóm độc giả chủ yếu (gần gũi, trực tiếp dùng tài liệu), nhóm độc giả thứ yếu (không trực tiếp hành động/hưởng ứng), nhóm độc giả thứ ba (rất cách xa, chỉ quan tâm chủ đề)", "Độc giả trong nước, độc giả nước ngoài, độc giả học sinh", "Độc giả nam, độc giả nữ, độc giả chuyên gia"], "c": 1},
+    {"id": 173, "q": "Khi phân tích mỗi độc giả trong nhóm độc giả quan trọng nhất, tác giả cần xem xét 6 yếu tố nào?", "o": ["Chiều cao, cân nặng, thu nhập, quê quán, tôn giáo, sở thích thể thao", "Nền tảng giáo dục, kinh nghiệm chuyên môn, trách nhiệm công việc, tính cách cá nhân, sở thích cá nhân và đặc trưng văn hóa", "Tên tuổi, chức vụ, số điện thoại, email, địa chỉ nhà, biển số xe", "Chỉ cần biết trình độ ngoại ngữ"], "c": 1},
+    {"id": 174, "q": "Trong 8 mẫu cấu trúc cơ bản để tổ chức thông tin kỹ thuật (mục 8.4.2), mẫu cấu trúc nào phản ánh logic: mô tả điều không hoạt động -> các thủ tục xác định/giải quyết -> phát biểu về kết quả phân tích?", "o": ["Mẫu theo thời gian", "Mẫu theo không gian", "Mẫu Vấn đề – Phương pháp – Giải pháp", "Mẫu từ chung chung đến cụ thể"], "c": 2},
+    {"id": 175, "q": "Trong các hình thức viết kỹ thuật, hình thức nào phổ biến nhất đối với người kỹ sư (dùng để truyền đạt kết quả nghiên cứu, tiến độ, thí nghiệm)?", "o": ["Viết thơ văn", "Báo cáo kỹ thuật", "Viết tin nhắn SMS", "Viết nhật ký cá nhân"], "c": 1},
+    {"id": 176, "q": "Khi viết thư chỉnh lý với hàm ý \"tin xấu\" (từ chối đền bù cho khách hàng), tác giả cần tuân thủ nguyên tắc nào sau đây?", "o": ["Dùng từ ngữ khiếm nhã để đáp trả nếu khách hàng đã viết thư nặng lời", "Bắt đầu bằng thái độ thân thiện, cởi mở, diễn tả sự hối tiếc; tránh từ ngữ khiếm nhã; giải thích lý do từ chối rõ ràng, cặn kẽ; phát biểu sự từ chối thật thụ và kết thúc thân thiện", "Không cần giải thích lý do từ chối", "Đổ lỗi hoàn toàn cho khách hàng"], "c": 1},
+    {"id": 177, "q": "Khi sử dụng email trong công việc kỹ thuật, lưu ý quan trọng về bảo mật và tính chuyên nghiệp là gì?", "o": ["Nên viết email càng dài càng tốt thay cho báo cáo trang trọng", "Email không hoàn toàn riêng tư và không thể phục hồi sau khi nhấn nút gửi; nên đọc lại nhiều lần trước khi gửi và dùng hộp thư điện tử của công ty", "Có thể dùng hộp thư cá nhân tự do cho mọi tài liệu mật của công ty", "Nên viết nhiều câu mỉa mai, chỉ trích gay gắt qua email"], "c": 1},
+    {"id": 178, "q": "Cấu trúc chuẩn của một báo cáo thực nghiệm (báo cáo kỹ thuật) gồm tám phần cơ bản theo trình tự nào?", "o": ["Tiêu đề -> Tóm tắt -> Giới thiệu -> Tài liệu và phương pháp nghiên cứu -> Kết quả -> Thảo luận -> Kết luận -> Tài liệu tham khảo", "Kết luận -> Kết quả -> Giới thiệu -> Tiêu đề -> Tóm tắt", "Tài liệu tham khảo -> Phương pháp -> Tiêu đề -> Thảo luận -> Kết luận", "Tiêu đề -> Thảo luận -> Giới thiệu -> Kết quả -> Tóm tắt"], "c": 0},
+    {"id": 179, "q": "Trong báo cáo kỹ thuật, phần Kết luận cần tuân thủ nguyên tắc quan trọng nào?", "o": ["Giới thiệu thêm thật nhiều thông tin mới và số liệu chưa từng phân tích", "Tóm tắt các điểm chính, nhắc lại mục đích/giả thuyết và kết quả quan trọng nhất; KHÔNG giới thiệu bất kỳ thông tin mới hoặc phân tích mới nào trong phần này", "Chỉ ghi lời cảm ơn, không cần nhắc lại kết quả", "Chép nguyên văn phần Giới thiệu"], "c": 1},
+    {"id": 180, "q": "Trong giao tiếp bằng lời nói (thuyết trình), hai loại thuyết trình chính được phân biệt ở mục 8.6.1 là gì?", "o": ["Thuyết trình trang trọng (chuẩn bị kỹ, có PowerPoint, tại hội thảo) và thuyết trình thân mật (ngắn gọn, có thể ứng khẩu hoặc tự phát trong họp nhóm)", "Thuyết trình bằng tiếng Việt và thuyết trình bằng tiếng Anh", "Thuyết trình có micro và không có micro", "Thuyết trình đứng và thuyết trình ngồi"], "c": 0},
+    {"id": 181, "q": "Khi chuẩn bị thuyết trình thử (mục 8.6.2), người trình bày nên thực hiện trình bày thử ít nhất bao nhiêu lần và mục đích của lần thử thứ nhất là gì?", "o": ["Ít nhất 1 lần; chỉ để kiểm tra máy chiếu", "Ít nhất 3 lần; lần thứ nhất nói lớn tiếng với các slide mà không quan tâm tư thế hay phát giọng để kiểm tra xem bài nói có ý nghĩa và chuyển ý thuận lợi không", "Ít nhất 10 lần; học thuộc lòng từng chữ như cái máy", "Không cần trình bày thử trước"], "c": 1},
+    {"id": 182, "q": "Để giữ điềm tĩnh khi bắt đầu thuyết trình trước đám đông, người trình bày KHÔNG nên làm điều nào sau đây?", "o": ["Nhận thức rõ mình đã chuẩn bị kỹ càng", "Nhảy ngay lên bục và nói thật nhanh cho xong", "Uống một ngụm nước nếu cần và nhìn người nghe vài giây trước khi chào", "Nhận thức rõ người nghe đến để lắng nghe chứ không phải để phán xét"], "c": 1},
+    {"id": 183, "q": "Trong giao tiếp đồ họa kỹ thuật (mục 8.7), Bản vẽ phác (Sketch) là gì?", "o": ["Bản vẽ được vẽ hoàn toàn bằng phần mềm CAD 3D", "Bản vẽ nhanh được thực hiện bằng tay mà không cần sự trợ giúp của bất kỳ dụng cụ vẽ nào", "Bản vẽ chiếu vuông góc có đầy đủ dung sai và độ nhám bề mặt", "Ảnh chụp thực tế sản phẩm"], "c": 1},
+    {"id": 184, "q": "Tại sao trong biểu diễn vuông góc (hình chiếu thẳng góc) thường cần nhiều hình chiếu (hình chiếu đứng, hình chiếu bằng, hình chiếu cạnh) đặt vuông góc với nhau?", "o": ["Vì một hình chiếu duy nhất không thể thể hiện đầy đủ cả ba chiều kích thước (dài, rộng, cao) và cấu tạo bên trong của vật thể 3D", "Vì quy định bắt buộc phải vẽ càng nhiều hình càng tốt", "Vì bản vẽ phác không vẽ được đường tròn", "Vì máy tính không hiển thị được hình 3D"], "c": 0},
+    {"id": 185, "q": "Trong quy trình biên soạn tài liệu kỹ thuật (mục 8.2), hoạt động Soát lỗi (Proofreading) khác với Biên tập (Editing) ở điểm nào?", "o": ["Biên tập là chỉnh sửa ngữ pháp, chính tả, cách dùng từ, kiểu dáng văn bản; còn Soát lỗi là đọc bản thảo chậm rãi để đảm bảo tài liệu đã được nhập chính xác, không còn lỗi sai sót kỹ thuật/đánh máy", "Soát lỗi làm trước khi lập kế hoạch viết", "Biên tập chỉ làm sau khi đã in ấn và phát hành", "Hai hoạt động này hoàn toàn giống nhau, không cần phân biệt"], "c": 0},
+    {"id": 186, "q": "Theo mục 8.1.5, hai lý do chính khiến giao tiếp kỹ thuật cần phải Rõ ràng là gì?", "o": ["Vì giao tiếp không rõ ràng có thể gây nguy hiểm (tai nạn, dùng vật liệu kém chất lượng) và gây tốn kém (tăng chi phí hỗ trợ khách hàng)", "Để tài liệu dài hơn và khó đọc hơn", "Để thể hiện trình độ học vấn cao của tác giả", "Để che giấu các số liệu bất lợi"], "c": 0},
+    {"id": 187, "q": "Khi viết tài liệu kỹ thuật (mục 8.2.2), việc quá phụ thuộc vào các mẫu có sẵn (template) có thể dẫn đến nhược điểm nào?", "o": ["Giảm thời gian định dạng văn bản", "Không luôn mang lại nguyên tắc thiết kế tốt nhất (như cỡ chữ quá nhỏ), không làm hứng thú độc giả và có thể gửi sai thông điệp nếu không điều chỉnh phù hợp", "Giúp văn bản đồng bộ hơn", "Tự động sửa hết lỗi chính tả"], "c": 1},
+    {"id": 188, "q": "Trong 5 chức năng của hình ảnh trong tài liệu kỹ thuật (mục 8.1.4), vai trò nào sau đây là ĐÚNG?", "o": ["Làm tài liệu thú vị hơn; Truyền đạt khái niệm khó; Truyền đạt hướng dẫn/quá trình; Truyền đạt lượng lớn dữ liệu; Giao tiếp với người không nói tiếng bản xứ", "Chỉ dùng để trang trí cho đủ số trang quy định", "Thay thế hoàn toàn cho mọi số liệu thực nghiệm", "Làm cho người đọc mất tập trung khỏi văn bản chính"], "c": 0},
+    {"id": 189, "q": "Kỹ thuật tạo ý tưởng \"Xếp nhóm\" và \"Chia nhánh\" (Bảng 8.1) hỗ trợ tác giả điều gì khi lập kế hoạch viết?", "o": ["Mở rộng chủ đề viết bằng cách đặt ý chính ở giữa (xếp nhóm) hoặc ở đầu trang (chia nhánh) rồi phát triển các câu hỏi, ý cấp thứ hai, thứ ba xung quanh", "Tự động viết hoàn chỉnh cả bài báo cáo", "Kiểm tra lỗi chính tả tiếng Anh", "Phân tích ngân sách dự án"], "c": 0},
+    {"id": 190, "q": "Khi trả lời câu hỏi sau thuyết trình, người thuyết trình nên giữ thái độ như thế nào?", "o": ["Ngắt lời người hỏi nếu câu hỏi khó", "Lắng nghe hết câu hỏi, giữ bình tĩnh, trả lời trung thực và ngắn gọn vào trọng tâm; nếu chưa biết rõ thì thừa nhận thẳng thắn", "Phớt lờ câu hỏi và kết thúc buổi thuyết trình ngay", "Tranh cãi gay gắt để chứng minh mình luôn đúng"], "c": 1},
+    {"id": 191, "q": "Theo Từ điển Tiếng Việt phổ thông được trích dẫn trong Chương 9, \"Đạo đức\" được định nghĩa là gì?", "o": ["Những quy định bắt buộc của nhà nước có chế tài hình sự", "Những tiêu chuẩn, nguyên tắc được dư luận xã hội thừa nhận, quy định hành vi, quan hệ của con người đối với nhau và đối với xã hội", "Các công thức toán học trong thiết kế kỹ thuật", "Quy trình vận hành máy móc công nghiệp"], "c": 1},
+    {"id": 192, "q": "Điểm khác biệt cơ bản giữa Luật pháp và Đạo đức là gì?", "o": ["Tuân theo pháp luật chắc chắn là hành vi có đạo đức trong mọi trường hợp", "Luật pháp là quy định bắt buộc do nhà nước ban hành (có thể chưa hoàn hảo theo thời gian, ví dụ luật công nhận chế độ nô lệ trước đây), còn đạo đức dựa trên chuẩn mực xã hội thừa nhận và lương tâm hướng tới lợi ích tốt nhất cho xã hội", "Đạo đức có hình phạt tù giam, còn luật pháp thì không", "Luật pháp và đạo đức hoàn toàn đồng nhất"], "c": 1},
+    {"id": 193, "q": "Trong các chuẩn mực đạo đức cơ bản của sinh viên các trường đại học kỹ thuật (mục 9.1.3), bốn đức tính \"Cần, kiệm, liêm, chính\" theo giải thích của Chủ tịch Hồ Chí Minh được hiểu như thế nào?", "o": ["Cần: siêng năng, sáng tạo; Kiệm: tiết kiệm sức lao động, thời gian, tiền bạc; Liêm: trong sạch, không tham lam; Chính: thẳng thắn, đứng đắn", "Cần: làm việc qua loa; Kiệm: bủn xỉn; Liêm: giữ của công làm của tư; Chính: chỉ lo lợi ích cá nhân", "Chỉ cần học giỏi lý thuyết, không cần rèn luyện đạo đức", "Chỉ áp dụng cho cán bộ quản lý, không áp dụng cho sinh viên"], "c": 0},
+    {"id": 194, "q": "\"Chí công vô tư\" trong chuẩn mực đạo đức sinh viên kỹ thuật có nghĩa là gì?", "o": ["Làm việc công theo tình cảm riêng tư, thiên vị người quen", "Làm việc công thì phải vô tư, không thiên vị, không để tình cảm riêng tư xen vào và làm hết mình không vì lợi ích cá nhân", "Chỉ làm việc khi có lợi ích cá nhân", "Đùn đẩy việc khó cho người khác"], "c": 1},
+    {"id": 195, "q": "Trong chuẩn mực \"Trung thực, tự trọng, trong sáng và giản dị\" của sinh viên, hành vi nào sau đây bị coi là VI PHẠM đạo đức học thuật nghiêm trọng?", "o": ["Ghi rõ nguồn tài liệu tham khảo khi làm báo cáo", "Tự mình thực hiện bài thí nghiệm và trình bày số liệu trung thực", "Sao chép bài tập, tiểu luận, đồ án của người khác hoặc đạo văn mà không ghi nguồn tham khảo chính xác", "Trao đổi học thuật lành mạnh với bạn bè cùng lớp"], "c": 2},
+    {"id": 196, "q": "Mục tiêu quan trọng nhất của chuẩn mực đạo đức nghề nghiệp kỹ sư (mục 9.2.1) là gì?", "o": ["Tối đa hóa lợi nhuận cho doanh nghiệp bằng mọi giá", "Bảo vệ cuộc sống, sức khỏe, tài sản của cộng đồng và luôn hướng tới lợi ích xã hội", "Tránh bị khách hàng khiếu nại về giá cả", "Giữ bí mật tuyệt đối các sai phạm kỹ thuật của công ty"], "c": 1},
+    {"id": 197, "q": "Trong các chuẩn mực đạo đức cơ bản của kỹ sư (mục 9.2.2), trường hợp công ty V. xả nước thải chưa qua xử lý có hàm lượng cyanure gấp 76 lần tiêu chuẩn ra sông Thị Vải (gây thiệt hại nặng nề cho người dân) là ví dụ điển hình cho việc vi phạm chuẩn mực nào?", "o": ["Vi phạm chuẩn mực về giữ trọng sự an toàn, sức khỏe, lợi ích cộng đồng và trách nhiệm đối với luật pháp xã hội (Luật Môi trường)", "Vi phạm chuẩn mực về ăn mặc công sở", "Vi phạm chuẩn mực về đúng giờ họp", "Vi phạm chuẩn mực về quyền sở hữu trí tuệ"], "c": 0},
+    {"id": 198, "q": "\"Luật Bàn tay sạch\" trong chuẩn mực đạo đức nghề nghiệp của kỹ sư (mục 9.3.1) quy định điều gì?", "o": ["Kỹ sư phải rửa tay sạch trước khi vào phòng thí nghiệm", "Kỹ sư không tham gia làm ăn, không liên quan đến các cá nhân, tổ chức có hành vi bất hợp pháp, làm ăn gian dối; không tham nhũng, hối lộ, rửa tiền", "Kỹ sư chỉ làm việc văn phòng, không chạm vào máy móc", "Kỹ sư không được ký tên vào bản vẽ thiết kế"], "c": 1},
+    {"id": 199, "q": "Đối với người sử dụng lao động và khách hàng (mục 9.3.2), kỹ sư chỉ được phép xác nhận, ký tên vào các bản vẽ, thiết kế khi nào?", "o": ["Khi sếp yêu cầu ký gấp dù chưa kịp kiểm tra", "Khi họ nắm vững hoặc đã trực tiếp điều hành, giám sát công việc đó", "Khi được trả thêm tiền hoa hồng", "Khi bản vẽ thuộc lĩnh vực ngoài chuyên môn đào tạo nhưng trông có vẻ hợp lý"], "c": 1},
+    {"id": 200, "q": "Khi kỹ sư đang xem xét lựa chọn công ty A làm nhà cung cấp nguyên vật liệu, nhưng bản thân kỹ sư hoặc người thân có cổ phần trong công ty A, kỹ sư phải làm gì?", "o": ["Giữ bí mật và ưu tiên chọn công ty A", "Thông báo rõ ràng cho lãnh đạo công ty/khách hàng biết về sự xung đột (va chạm) quyền lợi này", "Nhờ đồng nghiệp ký thay để tránh liên lụy", "Yêu cầu công ty A chia thêm lợi nhuận"], "c": 1},
+    {"id": 201, "q": "Bổn phận đầu tiên và cao nhất của người kỹ sư (Ví dụ 5, trang 345) là đối với ai?", "o": ["Người sử dụng lao động", "Chính phủ", "Lợi ích cộng đồng (lợi ích xã hội)", "Nghề nghiệp kỹ thuật cá nhân"], "c": 2},
+    {"id": 202, "q": "Trong các bước giải quyết tình huống khó xử của đạo đức nghề nghiệp (mục 9.1.5), \"Phép thử dư luận\" đặt ra câu hỏi gì để kiểm tra quyết định?", "o": ["Quyết định này giúp mình kiếm được bao nhiêu tiền?", "Nếu quyết định của bạn được đăng trên trang đầu của một tờ báo uy tín (như báo Tuổi Trẻ), bạn sẽ tự hào hay xấu hổ vì điều đó?", "Có ai biết mình làm việc này không?", "Đối thủ cạnh tranh sẽ phản ứng ra sao?"], "c": 1},
+    {"id": 203, "q": "Trong các lý thuyết đánh giá giải pháp khi giải quyết tình huống khó xử đạo đức, \"Lý thuyết về quyền lợi\" nhấn mạnh điều gì?", "o": ["Đem lại điều tốt nhất cho số lượng người đông nhất", "Tôn trọng và bảo vệ những quyền lợi cá nhân như sự công bằng, quyền riêng tư, tự do cá nhân, cơ hội thăng tiến", "Phân phối lợi nhuận theo thâm niên", "Luôn ưu tiên lợi ích của nhà thầu"], "c": 1},
+    {"id": 204, "q": "Thảm họa tàu con thoi Challenger năm 1986 (dẫn chứng từ cuốn Những quyết định sai lầm trong lịch sử của Alan Axelrod) xảy ra do nguyên nhân cốt lõi nào về mặt đạo đức và ra quyết định kỹ thuật?", "o": ["Các kỹ sư không phát hiện ra lỗi vòng đệm ở nhiệt độ lạnh", "Các kỹ sư Morton Thiokol và Rock Well đã cảnh báo nguy cơ mất an toàn ở nhiệt độ lạnh nhưng các nhà quản lý NASA vẫn quyết định phóng tàu (bỏ qua vai trò và cảnh báo chuyên môn của người kỹ sư)", "Thiếu nhiên liệu khi phóng", "Do thời tiết quá nóng tại bệ phóng"], "c": 1},
+    {"id": 205, "q": "Bài học rút ra từ thảm họa tàu Challenger cho người kỹ sư là gì?", "o": ["Luôn nghe theo quyết định của nhà quản lý dù biết có nguy cơ mất an toàn", "Khi đưa ra những quyết định liên quan đến kỹ thuật thì vai trò người kỹ sư và nhiệm vụ kỹ thuật chuyên nghiệp phải đặt lên hàng đầu", "Không nên thử nghiệm trong điều kiện thời tiết lạnh", "Không cần báo cáo các trục trặc kỹ thuật nhỏ"], "c": 1},
+    {"id": 206, "q": "Trong Bài tập tình huống 9.16: Bạn là kỹ sư kiểm soát chất lượng, hợp đồng yêu cầu sử dụng bu lông do Mỹ sản xuất, nhưng giai đoạn cuối phát hiện nhà thầu phụ cung cấp một số bu lông nước khác sản xuất (chất lượng tương đương). Bạn sẽ làm gì?", "o": ["Không nói gì và giao sản phẩm cho khách hàng vì chất lượng tương đương", "Nói cho khách hàng biết về vấn đề này và để họ quyết định những gì họ muốn bạn làm tiếp theo", "Tìm lỗi của khách hàng để thương lượng bỏ qua cho nhau", "Đàm phán lén lút để tránh lỗi vi phạm hợp đồng"], "c": 1},
+    {"id": 207, "q": "Trong Bài tập tình huống 9.17: Một nhà cung cấp mới muốn nhận hợp đồng nên sẵn sàng cung cấp cho cá nhân bạn những lợi ích như đãi tiệc nhà hàng cao cấp, du lịch nước ngoài, món quà đắt tiền. Bạn sẽ làm gì?", "o": ["Chấp nhận quà nhưng không báo cáo công ty vì tin mình sẽ không thiên vị", "Không chấp nhận bất kỳ món quà nào vượt ra ngoài khuôn khổ kinh doanh hợp pháp (hoặc báo cáo tất cả cho công ty để họ quyết định)", "Đòi các nhà cung cấp khác phải tặng quà tương tự cho công bằng", "Nhận quà và ưu tiên ký hợp đồng ngay cho nhà cung cấp mới"], "c": 1},
+    {"id": 208, "q": "Đăng ký vào Hội nghề nghiệp, người kỹ sư có đạo đức nghề nghiệp chỉ nên cung cấp dịch vụ cho khách hàng khi nào (Ví dụ 6, trang 346)?", "o": ["Khi họ thực sự cần tiền", "Khi giá đấu thầu của công ty họ thấp nhất", "Khi họ là người có đủ năng lực cạnh tranh về kỹ thuật tốt nhất để thực hiện dịch vụ đó", "Khi công việc không tốn quá nhiều thời gian"], "c": 2},
+    {"id": 209, "q": "Theo chuẩn mực đạo đức đối với các kỹ sư khác (mục 9.3.3), người kỹ sư KHÔNG được làm điều nào sau đây?", "o": ["Giới thiệu đúng chức danh, bằng cấp và năng lực thực tế của bản thân và cộng sự", "Làm thương tổn, sai lệch, ảnh hưởng xấu trực tiếp hay gián tiếp đến uy tín chuyên môn của đồng nghiệp hoặc phán xét mơ hồ về công việc của đồng nghiệp", "Tuân thủ quy định bảo mật thông tin của khách hàng", "Báo cáo các hành vi vi phạm pháp luật nguy hiểm cho cơ quan chức năng"], "c": 1},
+    {"id": 210, "q": "Trong 8 bước giải quyết tình huống khó xử của đạo đức nghề nghiệp (mục 9.1.5), trình tự 3 bước đầu tiên là gì?", "o": ["Hành động -> Quyết định -> Đánh giá", "Xác định những dữ kiện có liên quan -> Xác định những việc phải làm -> Xác định những người có liên quan", "So sánh giải pháp -> Hành động -> Tìm dữ kiện", "Bỏ qua dữ kiện -> Chọn giải pháp nhanh nhất -> Hành động"], "c": 1},
+    {"id": 211, "q": "Trong 7 đại lượng cơ bản (base dimensions) của thế giới vật lý theo hệ SI, đại lượng nào được giới thiệu trọng tâm trong Chương 12?", "o": ["Khối lượng (Mass)", "Dòng điện (Electric Current — đơn vị Ampere)", "Nhiệt độ (Temperature)", "Cường độ sáng (Luminous intensity)"], "c": 1},
+    {"id": 212, "q": "Theo Định luật dòng điện Kirchhoff (Kirchhoff's Current Law), tại một nút (node) trong mạch điện ở bất kỳ thời điểm nào, điều gì luôn đúng?", "o": ["Tổng dòng điện đi vào nút lớn hơn tổng dòng điện đi ra khỏi nút", "Tổng các dòng điện đi vào một nút bằng tổng các dòng điện đi ra khỏi nút đó (bảo toàn điện tích)", "Điện áp tại mọi nút luôn bằng 0", "Điện trở của nút luôn bằng vô cùng"], "c": 1},
+    {"id": 213, "q": "Áp dụng định luật Kirchhoff cho một nút có i₁ = 1 A và i₂ = 1 A đi vào nút; i₃ = 0,5 A và i₄ đi ra khỏi nút (Problem 12.20). Giá trị của i₄ là bao nhiêu?", "o": ["0,5 A", "1,0 A", "1,5 A", "2,5 A"], "c": 2},
+    {"id": 214, "q": "Theo Định luật Ohm (Ohm's Law), mối quan hệ giữa điện áp V, điện trở R và dòng điện I là gì?", "o": ["V = R / I", "V = R · I", "I = V · R", "R = V · I"], "c": 1},
+    {"id": 215, "q": "Công thức tính công suất tiêu thụ điện P (tính bằng Watt) của một thiết bị điện theo điện áp V và dòng điện I là gì?", "o": ["P = V / I", "P = V · I", "P = I / V", "P = V² · I"], "c": 1},
+    {"id": 216, "q": "Một bóng đèn có điện trở 145 Ω được nối vào nguồn điện 120 V (Example 12.2). Dòng điện chạy qua bóng đèn xấp xỉ là bao nhiêu?", "o": ["0,52 A", "0,83 A", "1,21 A", "2,40 A"], "c": 1},
+    {"id": 217, "q": "Một máy sấy tóc công suất 1500 W được nối vào đường dây 120 V (Problem 12.9). Dòng điện cực đại chạy qua máy sấy tóc là bao nhiêu?", "o": ["8,0 A", "10,5 A", "12,5 A", "15,0 A"], "c": 2},
+    {"id": 218, "q": "Một kilowatt-giờ (kWh) biểu thị điều gì?", "o": ["Lượng công suất tiêu thụ trong 1 giây của thiết bị 1 W", "Lượng điện năng tiêu thụ trong 1 giờ bởi một thiết bị có công suất 1 kW (1000 J/s)", "Điện áp cực đại của mạng điện dân dụng", "Đơn vị đo điện trở suất của dây dẫn"], "c": 1},
+    {"id": 219, "q": "Giả sử công ty điện lực tính giá 10 cents/kWh. Chi phí bật 5 bóng đèn 100 W từ 6 giờ tối đến 11 giờ tối mỗi đêm (5 giờ/đêm) trong 30 đêm (Example 12.3) là bao nhiêu?", "o": ["$3,50", "$5,00", "$7,50", "$15,00"], "c": 2},
+    {"id": 220, "q": "Điện trở của một dây dẫn phụ thuộc vào những yếu tố nào sau đây?", "o": ["Vật liệu làm dây, chiều dài, đường kính (tiết diện) và nhiệt độ của dây", "Chỉ phụ thuộc vào màu sắc vỏ bọc cách điện", "Chỉ phụ thuộc vào hiệu điện thế nguồn", "Không phụ thuộc vào chiều dài dây"], "c": 0},
+    {"id": 221, "q": "Đại lượng điện trở suất (Resistivity) dùng để đo lường điều gì?", "o": ["Khả năng dẫn nhiệt của chất lỏng", "Mức độ cản trở dòng điện của một loại vật liệu", "Tốc độ quay của động cơ điện", "Cường độ ánh sáng của đèn LED"], "c": 1},
+    {"id": 222, "q": "Trong mạch điện mắc nối tiếp (Series Circuit) gồm nhiều điện trở R₁, R₂, ..., R_n, phát biểu nào sau đây là ĐÚNG?", "o": ["Dòng điện chạy qua các phần tử mắc nối tiếp là như nhau (không đổi), và R_total = R₁ + R₂ + ... + R_n", "Điện áp trên mọi phần tử luôn bằng nhau", "Nếu một bóng đèn trong mạch nối tiếp bị hỏng (đứt mạch), các bóng đèn khác vẫn sáng bình thường", "Điện trở tương đương nhỏ hơn điện trở thành phần nhỏ nhất"], "c": 0},
+    {"id": 223, "q": "Ba bóng đèn có điện trở lần lượt là R₁ = 3 Ω, R₂ = 7 Ω, R₃ = 9 Ω được mắc nối tiếp vào nguồn 9 V (Example 12.4). Tổng điện trở và dòng điện trong mạch xấp xỉ là bao nhiêu?", "o": ["R_total = 1,7 Ω; I = 5,3 A", "R_total = 19 Ω; I ≈ 0,47 A", "R_total = 10 Ω; I = 0,9 A", "R_total = 21 Ω; I = 0,43 A"], "c": 1},
+    {"id": 224, "q": "Trong mạch điện mắc song song (Parallel Circuit), phát biểu nào sau đây là ĐÚNG?", "o": ["Dòng điện trong các nhánh luôn bằng nhau bất kể giá trị điện trở", "Điện áp (hiệu điện thế) trên mỗi nhánh là như nhau; tổng dòng điện trong mạch bằng tổng dòng điện các nhánh; và (1)/(R_total) = 1/R₁ + 1/R₂ + ...", "Nếu một nhánh bị hỏng (hở mạch), tất cả các nhánh còn lại đều ngừng hoạt động", "Cách mắc song song không bao giờ được dùng trong hệ thống dây điện tòa nhà"], "c": 1},
+    {"id": 225, "q": "Ba bóng đèn R₁ = 3 Ω, R₂ = 7 Ω, R₃ = 9 Ω được mắc song song vào nguồn 9 V (Example 12.5). Dòng điện chạy qua nhánh R₁ và tổng dòng điện của mạch xấp xỉ là bao nhiêu?", "o": ["I₁ = 3,0 A; I_total ≈ 5,3 A", "I₁ = 0,47 A; I_total = 1,41 A", "I₁ = 1,0 A; I_total = 3,0 A", "I₁ = 9,0 A; I_total = 19 A"], "c": 0},
+    {"id": 226, "q": "Trong mạch hỗn hợp (Example 12.6): R₁ = 3 Ω mắc nối tiếp với cụm song song gồm R₂ = 7 Ω và R₃ = 9 Ω, nguồn 9 V. Tổng điện trở của mạch xấp xỉ là bao nhiêu?", "o": ["19 Ω", "6,9 Ω", "3,9 Ω", "10,0 Ω"], "c": 1},
+    {"id": 227, "q": "Tại sao hệ thống truyền tải điện năng đi xa từ nhà máy điện lại sử dụng đường dây cao thế (high voltage) rồi mới hạ áp qua máy biến áp trước khi vào nhà dân?", "o": ["Vì điện áp càng cao thì tổn thất điện năng trên đường dây truyền tải càng thấp (truyền tải hiệu quả hơn)", "Vì dây cao thế rẻ hơn dây hạ thế", "Vì các thiết bị gia dụng hoạt động trực tiếp ở mức hàng trăm nghìn volt", "Vì điện áp cao giúp lưu trữ điện năng dễ dàng trong dây dẫn"], "c": 0},
+    {"id": 228, "q": "Tiêu chuẩn nào của Hoa Kỳ quy định về kích thước dây dẫn điện (ví dụ dây đồng) dựa trên số hiệu cỡ dây?", "o": ["ISO 9001", "American Wire Gage (AWG)", "ABET", "ASHRAE"], "c": 1},
+    {"id": 229, "q": "Khi lựa chọn động cơ điện (Electric Motor) cho một ứng dụng kỹ thuật, kỹ sư KHÔNG xét đến tiêu chí nào sau đây?", "o": ["Loại động cơ, tốc độ (rpm), mô-men xoắn đầu ra", "Hiệu suất (efficiency), chu kỳ làm việc (duty cycle), tuổi thọ, độ ồn, chi phí và bảo trì", "Màu sơn vỏ ngoài của nhà máy sản xuất động cơ", "Yêu cầu về bảo dưỡng và dịch vụ"], "c": 2},
+    {"id": 230, "q": "Trong hệ thống chiếu sáng (Section 12.4), khái niệm Daylighting dùng để chỉ biện pháp tiết kiệm năng lượng nào?", "o": ["Tắt toàn bộ đèn vào ban đêm", "Sử dụng cửa sổ và giếng trời (skylights) để đưa ánh sáng tự nhiên vào tòa nhà nhằm giảm nhu cầu chiếu sáng nhân tạo", "Thay thế toàn bộ đèn huỳnh quang bằng đèn sợi đốt", "Sơn tường màu đen để hấp thụ ánh sáng"], "c": 1},
+    {"id": 231, "q": "Đơn vị Footcandle dùng để đo cường độ chiếu sáng bằng bao nhiêu?", "o": ["Một lumen phân bố trên diện tích 1 foot vuông (1 lumen/ft²)", "Một watt trên 1 mét vuông", "Một volt trên 1 ampe", "Một joule trên 1 giây"], "c": 0},
+    {"id": 232, "q": "Hiệu suất phát sáng (Efficacy) của một bóng đèn được định nghĩa là gì?", "o": ["Tỷ số giữa tuổi thọ bóng đèn và giá tiền", "Tỷ số giữa lượng ánh sáng tạo ra (tính bằng lumen) trên lượng điện năng tiêu thụ (tính bằng watt), đơn vị lumens/watt", "Tỷ số giữa điện áp và dòng điện", "Nhiệt độ màu tính theo độ Kelvin"], "c": 1},
+    {"id": 233, "q": "Một bóng đèn compact huỳnh quang (CFL) tiêu thụ 23 W và tạo ra 1250 lumens (Example 12.7). Hiệu suất phát sáng (efficacy) của bóng đèn này xấp xỉ là bao nhiêu?", "o": ["15 lumens/W", "23 lumens/W", "54 lumens/W", "110 lumens/W"], "c": 2},
+    {"id": 234, "q": "Trong phân loại màu sắc nguồn sáng theo nhiệt độ màu Kelvin (K), điều nào sau đây thường gây ngạc nhiên (counter-intuitive) nhưng ĐÚNG?", "o": ["Nhiệt độ màu cao (3600–5500 K) được coi là ánh sáng lạnh (cool) (xanh-lục), còn nhiệt độ màu thấp (2700–3000 K) được coi là ánh sáng ấm (warm) (vàng-đỏ)", "Nhiệt độ màu cao là ánh sáng ấm, nhiệt độ màu thấp là ánh sáng lạnh", "Nhiệt độ màu chỉ đo bằng độ Fahrenheit", "Đèn sợi đốt có nhiệt độ màu trên 10.000 K"], "c": 0},
+    {"id": 235, "q": "Chỉ số hoàn màu (CRI — Color Rendition Index) có thang đo từ 1 đến 100 dùng để đo điều gì?", "o": ["Mức độ tiết kiệm điện của bóng đèn", "Mức độ trung thực của màu sắc vật thể khi được chiếu sáng bởi nguồn sáng đó so với ánh sáng mặt trời trực tiếp", "Độ chói của bóng đèn ngoài trời", "Thời gian khởi động của đèn"], "c": 1},
+    {"id": 236, "q": "Đối với hầu hết các ứng dụng chiếu sáng trong nhà (indoor applications), nguồn sáng có chỉ số CRI ở mức nào được ưu tiên lựa chọn?", "o": ["CRI dưới 20", "CRI khoảng 30–40", "CRI từ 80 trở lên", "CRI bằng 0"], "c": 2},
+    {"id": 237, "q": "So sánh các loại đèn chiếu sáng phổ biến (Tables 12.5–12.7 & Section 12.4), loại đèn nào có hiệu suất phát sáng (efficacy) thấp nhất (10–17 lumens/W) và tuổi thọ ngắn nhất (750–2500 giờ) nhưng CRI gần bằng 100?", "o": ["Đèn sợi đốt (Incandescent)", "Đèn huỳnh quang ống thẳng (Fluorescent)", "Đèn phóng điện cường độ cao (HID)", "Đèn LED"], "c": 0},
+    {"id": 238, "q": "Loại đèn nào có hiệu suất phát sáng và tuổi thọ cao nhất trong các hệ thống chiếu sáng, thường dùng cho nhà thi đấu trong nhà và sân vận động ngoài trời nhưng cần vài phút khởi động và có CRI thấp?", "o": ["Đèn sợi đốt", "Đèn huỳnh quang compact (CFL)", "Đèn phóng điện cường độ cao (HID — High-Intensity Discharge)", "Đèn nến"], "c": 2},
+    {"id": 239, "q": "Đèn LED (Light Emitting Diode) có ưu điểm nổi bật nào sau đây?", "o": ["Tuổi thọ cao (~20.000 giờ), tiêu thụ ít điện năng hơn nhiều và hoạt động ở nhiệt độ mát hơn giúp giảm nguy cơ cháy nổ", "Chỉ dùng được cho đèn giao thông, không dùng được trong nhà", "Tiêu thụ điện gấp 5 lần đèn sợi đốt", "Tuổi thọ chỉ khoảng 500 giờ"], "c": 0},
+    {"id": 240, "q": "Bước đầu tiên của một cuộc kiểm toán năng lượng chiếu sáng (Lighting System Audit) là gì?", "o": ["Thay toàn bộ bóng đèn ngay lập tức", "Phân loại không gian (xác định không gian dùng làm văn phòng, nhà kho, nhà máy...), sau đó ghi nhận đặc điểm không gian, loại đèn và thiết bị điều khiển", "Tắt toàn bộ cầu dao điện", "Chỉ tính hóa đơn tiền điện cuối năm"], "c": 1},
+    {"id": 241, "q": "Trong cơ học, công cơ học (Mechanical Work) được thực hiện khi nào?", "o": ["Khi một lực tác dụng lên vật nhưng vật đứng yên hoàn toàn", "Khi một lực làm dịch chuyển một vật qua một quãng đường", "Khi vật chỉ thay đổi nhiệt độ", "Khi không có lực nào tác dụng"], "c": 1},
+    {"id": 242, "q": "Theo định lý động năng trong mục 13.1, khi thực hiện công cơ học lên một vật thì đại lượng nào của vật thay đổi?", "o": ["Khối lượng riêng của vật", "Động năng (Kinetic Energy) của vật", "Số nguyên tử của vật", "Nhiệt dung riêng của vật"], "c": 1},
+    {"id": 243, "q": "Trong điều kiện không có truyền nhiệt, bỏ qua tổn thất và không có công ngoài, định luật Bảo toàn cơ năng (Conservation of Mechanical Energy) được biểu diễn bằng công thức nào?", "o": ["Δ KE + Δ PE + Δ EE = 0", "Δ KE - Δ PE = 100", "KE · PE = 0", "PE / KE = const"], "c": 0},
+    {"id": 244, "q": "Trong hệ đơn vị SI, 1 Joule (J) tương đương với đơn vị nào sau đây?", "o": ["1 N·m = 1 kg·m²/s²", "1 N/m", "1 kg·m/s", "1 J/s"], "c": 0},
+    {"id": 245, "q": "Trong hệ đơn vị Mỹ (USCS), 1 Btu (British Thermal Unit) tương đương xấp xỉ bao nhiêu Joule (J) và bao nhiêu lb·ft?", "o": ["1 Btu ≈ 1055 J = 778 lb·ft", "1 Btu ≈ 100 J = 10 lb·ft", "1 Btu ≈ 3,412 J = 1 lb·ft", "1 Btu ≈ 746 J = 550 lb·ft"], "c": 0},
+    {"id": 246, "q": "Nội năng (Internal Energy) của một chất gắn liền với yếu tố nào?", "o": ["Độ cao của vật so với mặt đất", "Mức độ hoạt động phân tử của chất đó và liên quan trực tiếp đến nhiệt độ của vật", "Tốc độ chuyển động thẳng của vật", "Độ cứng của lò xo"], "c": 1},
+    {"id": 247, "q": "Định luật thứ nhất của Nhiệt động lực học (Bảo toàn năng lượng) phát biểu điều gì?", "o": ["Năng lượng có thể tự sinh ra từ hư không", "Năng lượng được bảo toàn: không tự nhiên sinh ra hay mất đi, chỉ chuyển hóa từ dạng này sang dạng khác (Q - W = Δ E)", "Hiệu suất của mọi máy nhiệt luôn đạt 100%", "Nhiệt lượng luôn tự truyền từ vật lạnh sang vật nóng"], "c": 1},
+    {"id": 248, "q": "Theo quy ước dấu của phương trình Q - W = Δ E (Equation 13.8), đại lượng nào được coi là dương?", "o": ["Nhiệt truyền vào hệ (Q_in) hoặc công do hệ thực hiện (W_out)", "Nhiệt truyền ra khỏi hệ và công thực hiện lên hệ", "Cả nhiệt vào và nhiệt ra đều dương", "Chỉ có độ biến thiên động năng mới dương"], "c": 0},
+    {"id": 249, "q": "Theo Định luật thứ hai của Nhiệt động lực học được nhắc đến ở mục 13.2, tại sao trong thực tế chúng ta thậm chí \"không thể hòa vốn\" (cannot break even) về năng lượng?", "o": ["Vì năng lượng bị tiêu hủy hoàn toàn", "Vì luôn có các tổn thất (losses) gắn liền với mọi quá trình chuyển hóa năng lượng", "Vì định luật bảo toàn năng lượng bị sai", "Vì công thức tính công bị thiếu thời gian"], "c": 1},
+    {"id": 250, "q": "Công suất (Power) được định nghĩa chính thức là gì?", "o": ["Tích của lực và quãng đường", "Tốc độ thực hiện công theo thời gian (power = work/time = energy/time)", "Tổng năng lượng dự trữ trong vật", "Tỷ số giữa đầu ra và đầu vào"], "c": 1},
+    {"id": 251, "q": "Nếu cùng một công việc cần tiêu tốn 3600 J năng lượng, muốn hoàn thành công việc đó trong 1 giây thì cần công suất bao nhiêu, và nếu hoàn thành trong 1 phút thì cần công suất bao nhiêu?", "o": ["3600 W (trong 1 giây) và 60 W (trong 1 phút)", "60 W (trong 1 giây) và 3600 W (trong 1 phút)", "1 W (trong 1 giây) và 60 W (trong 1 phút)", "3600 W cho cả hai trường hợp"], "c": 0},
+    {"id": 252, "q": "Trong cùng một công việc leo cầu thang, chạy lên cầu thang đòi hỏi nhiều công suất hơn đi bộ lên cầu thang vì lý do nào?", "o": ["Vì chạy làm tăng khối lượng cơ thể", "Vì cùng thực hiện một lượng công như nhau nhưng trong khoảng thời gian ngắn hơn", "Vì quãng đường chạy dài hơn gấp đôi", "Vì đi bộ không tiêu tốn năng lượng"], "c": 1},
+    {"id": 253, "q": "Trong hệ SI, đơn vị của công suất là Watt (W), với 1 W bằng bao nhiêu?", "o": ["1 N·m", "1 J/s", "1 kg·m/s", "1 kWh"], "c": 1},
+    {"id": 254, "q": "Trong hệ đơn vị Mỹ, 1 mã lực (horsepower - hp) tương đương với bao nhiêu lbf·ft/s (Example 13.7)?", "o": ["100 lbf·ft/s", "330 lbf·ft/s", "550 lbf·ft/s", "1000 lbf·ft/s"], "c": 2},
+    {"id": 255, "q": "Hiệu suất tổng thể (Overall Efficiency) của một máy móc hay hệ thống kỹ thuật được định nghĩa tổng quát như thế nào?", "o": ["efficiency = (required input)/(actual output)", "efficiency = (actual output)/(required input)", "efficiency = actual output × required input", "efficiency = required input - actual output"], "c": 1},
+    {"id": 256, "q": "Hiệu suất nhiệt (Thermal Efficiency) của một nhà máy nhiệt điện hoặc động cơ đốt trong được tính bằng tỷ số nào?", "o": ["Công suất đầu ra chia cho công suất nhiệt đầu vào khi đốt nhiên liệu", "Công suất nhiệt đầu vào chia cho công suất đầu ra", "Điện áp đầu ra chia cho dòng điện đầu vào", "Khối lượng nhiên liệu chia cho thời gian"], "c": 0},
+    {"id": 257, "q": "Một thang máy có tải trọng định mức 1000 kg đưa người từ tầng 1 lên tầng 5 (khoảng cách thẳng đứng giữa mỗi tầng là 5 m, tức tổng độ cao 20 m) trong 7 giây (Problem 13.3, lấy g = 9,81 m/s²). Công suất tối thiểu yêu cầu xấp xỉ là bao nhiêu?", "o": ["14 kW", "28 kW", "56 kW", "196 kW"], "c": 1},
+    {"id": 258, "q": "Một máy điều hòa không khí có công suất làm lạnh 24.000 Btu/h và chỉ số hiệu quả năng lượng EER = 10 (Example 13.11). Điện năng tiêu thụ của máy trong 1 giờ là bao nhiêu?", "o": ["0,24 kWh", "2,4 kWh", "10 kWh", "24 kWh"], "c": 1},
+    {"id": 259, "q": "Mối quan hệ chuyển đổi giữa hệ số hiệu quả COP (Coefficient of Performance) và chỉ số EER (Energy Efficiency Ratio) là gì (Example 13.11)?", "o": ["COP = EER × 3,412", "COP = EER/3,412", "COP = EER + 3,412", "COP = EER"], "c": 1},
+    {"id": 260, "q": "Với máy điều hòa có EER = 10, giá trị COP tương ứng xấp xỉ là bao nhiêu?", "o": ["1,0", "2,9", "10,0", "34,1"], "c": 1},
+    {"id": 261, "q": "Chỉ số SEER (Seasonal Energy Efficiency Ratio) và AFUE (Annual Fuel Utilization Efficiency) thường được dùng để đánh giá hiệu suất của loại thiết bị nào?", "o": ["Máy tính cá nhân và điện thoại", "Hệ thống sưởi ấm, thông gió và điều hòa không khí (HVAC — lò sưởi, máy lạnh)", "Động cơ tên lửa đẩy", "Tấm pin mặt trời"], "c": 1},
+    {"id": 262, "q": "Theo mục 13.5/13.6, hai thách thức lớn nhất về năng lượng mà các kỹ sư tương lai phải đối mặt khi dân số thế giới dự kiến tăng lên khoảng 9 tỷ người vào giữa thế kỷ là gì?", "o": ["Nguồn năng lượng (energy sources) và khí thải (emissions)", "Thiếu nước biển và thiếu cát xây dựng", "Quá nhiều nguồn năng lượng miễn phí", "Tốc độ quay của Trái Đất chậm lại"], "c": 0},
+    {"id": 263, "q": "Trong sơ đồ nhà máy nhiệt điện chạy than (Figure 13.10), trình tự chuyển hóa năng lượng chính xác là gì?", "o": ["Đốt than sinh nhiệt đun sôi nước thành hơi -> Hơi nước làm quay tuabin -> Tuabin quay máy phát điện -> Máy biến áp truyền tải điện", "Than đá trực tiếp tạo ra dòng điện không cần tuabin", "Nước sông làm quay máy phát điện trực tiếp", "Pin mặt trời đốt nóng than đá"], "c": 0},
+    {"id": 264, "q": "Một nhà máy điện có hiệu suất tổng thể 30%, phát công suất điện 30 MW. Công suất nhiệt đầu vào cần thiết từ việc đốt nhiên liệu là bao nhiêu?", "o": ["9 MW", "30 MW", "60 MW", "100 MW"], "c": 3},
+    {"id": 265, "q": "Trong các nguồn năng lượng được đề cập ở Chương 13 (Mục 13.5 / 13.6), những nguồn nào sau đây thuộc nhóm năng lượng tái tạo?", "o": ["Than đá, dầu mỏ và khí tự nhiên", "Năng lượng mặt trời (quang điện, nhiệt mặt trời), năng lượng gió, thủy điện và nhiên liệu sinh học (ethanol, biodiesel)", "Năng lượng hạt nhân phân hạch từ uranium", "Khí đốt hóa lỏng"], "c": 1},
+    {"id": 266, "q": "Theo Example 13.6 & 13.10, việc 1 triệu người chọn đi bộ lên 1 tầng lầu thay vì đi thang máy trong 220 ngày làm việc/năm giúp tiết kiệm được 660 GJ năng lượng có ích; điều này đồng thời giúp giảm lượng nhiên liệu (than đá) cần đốt tại nhà máy điện (hiệu suất 38%) vì sao?", "o": ["Vì tổng năng lượng nhiên liệu đầu vào luôn lớn hơn năng lượng điện đầu ra do hiệu suất nhà máy < 100%", "Vì thang máy chạy bằng than đá trực tiếp", "Vì đi bộ tạo ra điện năng truyền ngược lên lưới điện", "Vì hiệu suất nhà máy điện luôn lớn hơn 100%"], "c": 0},
+    {"id": 267, "q": "Khái niệm Trombe wall được nhắc đến trong bài tập Chương 13 (Problem 13.22) liên quan đến ứng dụng năng lượng nào?", "o": ["Hệ thống năng lượng mặt trời thụ động (tường xây hấp thụ và tích trữ nhiệt mặt trời)", "Nhà máy thủy điện", "Tuabin gió ngoài khơi", "Lò phản ứng hạt nhân"], "c": 0},
+    {"id": 268, "q": "Một ô tô khối lượng 2000 kg đang chạy với vận tốc 120 km/h (33,33 m/s) phanh dừng hẳn trên quãng đường 100 m (Problem 13.4). Động năng ban đầu của xe đã chuyển hóa chủ yếu thành dạng năng lượng nào?", "o": ["Thế năng hấp dẫn", "Nhiệt năng (do ma sát ở phanh và lốp xe)", "Năng lượng hạt nhân", "Điện năng tích trữ lại 100%"], "c": 1},
+    {"id": 269, "q": "Trong kỹ thuật quản lý dự án (mục 13.3), tại sao tác giả lại liên hệ khái niệm công suất với lợi ích của làm việc nhóm?", "o": ["Vì một nhóm tiêu tốn nhiều tiền lương hơn", "Vì chia công việc cho nhiều thành viên giúp tăng mức tiêu hao năng lượng có ích mỗi ngày, từ đó hoàn thành cùng một khối lượng công việc trong thời gian ngắn hơn", "Vì làm việc nhóm không cần dùng đến năng lượng", "Vì công suất không phụ thuộc vào thời gian"], "c": 1},
+    {"id": 270, "q": "Một bóng đèn huỳnh quang compact (CFL) 23 W chạy 8 giờ/ngày trong 220 ngày/năm với giá điện $0,09/kWh (Example 12.8). Tổng chi phí tiền điện trong khoảng thời gian đó xấp xỉ là bao nhiêu?", "o": ["$3,64", "$15,84", "$23,00", "$0,90"], "c": 0},
+    {"id": 271, "q": "Trong Microsoft Excel, ba cách tham chiếu địa chỉ ô (cell reference) khi tạo công thức là gì?", "o": ["Tham chiếu tĩnh, tham chiếu động và tham chiếu chéo", "Tham chiếu tuyệt đối (absolute), tham chiếu tương đối (relative) và tham chiếu hỗn hợp (mixed)", "Tham chiếu hàng, tham chiếu cột và tham chiếu bảng", "Tham chiếu số, tham chiếu chữ và tham chiếu ngày"], "c": 1},
+    {"id": 272, "q": "Ký hiệu A3 trong công thức Excel biểu thị loại tham chiếu nào?", "o": ["Tham chiếu tương đối — cả cột và hàng đều thay đổi khi sao chép công thức bằng Fill", "Tham chiếu tuyệt đối — luôn trỏ cố định tới ô A3 dù sao chép công thức đi đâu", "Tham chiếu hỗn hợp — chỉ cố định hàng 3", "Lỗi cú pháp trong Excel"], "c": 1},
+    {"id": 273, "q": "Trong Example 14.2, để tính tiền lãi bằng cách nhân số tiền gửi ở cột A (từ A3 trở xuống) với lãi suất ở hàng 2 (từ B2 trở sang) và có thể kéo Fill cho toàn bảng, công thức đúng nhập vào ô B3 là gì?", "o": ["=A3*B2", "=A3*B2", "=A3*B2", "=A3*B2"], "c": 2},
+    {"id": 274, "q": "Trong Table 14.3, hàm RADIANS(180) trong Excel trả về giá trị xấp xỉ nào, và tại sao cần dùng hàm này trước SIN() hoặc COS()?", "o": ["Trả về 180; các hàm lượng giác Excel nhận đầu vào là độ", "Trả về π ≈ 3,14159; vì các hàm lượng giác SIN, COS trong Excel yêu cầu đối số phải ở đơn vị radian", "Trả về 0; vì Excel không tính được góc 180^°", "Trả về 90; vì RADIANS chia đôi góc"], "c": 1},
+    {"id": 275, "q": "Hàm STDEV(range) trong Excel dùng để tính đại lượng thống kê nào?", "o": ["Tổng các giá trị trong vùng", "Giá trị trung bình cộng", "Độ lệch chuẩn (Standard Deviation) của tập dữ liệu trong vùng", "Giá trị lớn nhất trong vùng"], "c": 2},
+    {"id": 276, "q": "Để vẽ đồ thị hai tập dữ liệu có khoảng giá trị rất khác nhau trên cùng một biểu đồ trong Excel (như Example 14.7 vẽ Miles/Gallon và Gallons/Mile theo Speed), kỹ thuật nào được sử dụng?", "o": ["Nhân một tập dữ liệu với 1000", "Bật trục tung thứ hai (Secondary Axis) trong Format Data Series cho đường dữ liệu thứ hai", "Xóa bớt một tập dữ liệu", "Chỉ vẽ biểu đồ tròn"], "c": 1},
+    {"id": 277, "q": "Khi thực hiện khớp đường cong (Curve Fitting) bằng Add Trendline trong Excel, giá trị R² = 1 trên biểu đồ có ý nghĩa gì?", "o": ["Đường xu hướng hoàn toàn không khớp với dữ liệu", "Đường xu hướng khớp hoàn hảo (perfect fit) với các điểm dữ liệu thực nghiệm", "Dữ liệu có 1 điểm ngoại lệ", "Biểu đồ chỉ có 1 trục tọa độ"], "c": 1},
+    {"id": 278, "q": "Trong Excel, hai hàm tích hợp dùng để tính nghịch đảo ma trận và nhân hai ma trận lần lượt là gì?", "o": ["INV() và MUL()", "MINVERSE() và MMULT()", "TRANSPOSE() và SUM()", "DET() và EIG()"], "c": 1},
+    {"id": 279, "q": "Sau khi gõ công thức mảng ma trận như =MMULT(B3:D5, G3:I5) hoặc =MINVERSE(B3:D5) vào vùng ô đã chọn trong Excel (theo hướng dẫn Chương 14), tổ hợp phím nào phải nhấn để thực thi?", "o": ["Chỉ nhấn Enter", "Giữ phím Ctrl + Shift rồi nhấn Enter", "Nhấn Alt + F4", "Nhấn Ctrl + S"], "c": 1},
+    {"id": 280, "q": "Ngôn ngữ lập trình tích hợp trong Excel giúp người dùng tự động hóa tác vụ, viết hàm riêng, tạo vòng lặp và hộp thoại tùy chỉnh (Section 14.5) là gì?", "o": ["Python", "Visual Basic for Applications (VBA)", "C++", "JavaScript"], "c": 1},
+   {"id": 281, "q": "Trong chương trình VBA của Excel (Section 14.5), câu lệnh Application.WorksheetFunction.Average(Range(\"B5:B15\")) thực hiện tác vụ gì?", "o": ["Xóa dữ liệu trong vùng B5:B15", "Gọi hàm AVERAGE có sẵn của Excel để tính giá trị trung bình của vùng ô B5:B15", "Vẽ biểu đồ cột cho vùng B5:B15", "Đóng tệp Excel hiện tại"], "c": 1},
+    {"id": 282, "q": "Trong VBA, ký tự nào được dùng để nối chuỗi văn bản với giá trị của biến số trong lệnh MsgBox (ví dụ: \"The average is = \" & Average_Density)?", "o": ["Dấu +", "Dấu & (ampersand)", "Dấu #", "Dấu %"], "c": 1},
+    {"id": 283, "q": "Hàm COUNT(A1:B10) trong Excel trả về kết quả gì?", "o": ["Tổng các số trong vùng A1:B10", "Số lượng các giá trị số có trong vùng A1:B10", "Giá trị nhỏ nhất trong vùng A1:B10", "Số cột của vùng A1:B10"], "c": 1},
+    {"id": 284, "q": "Khác biệt giữa một đại lượng Vô hướng (Scalar) và Ma trận (Matrix) được giải thích ở mục 14.7 là gì?", "o": ["Vô hướng chỉ cần một giá trị duy nhất để xác định (như thời gian, nhiệt độ), còn ma trận là một mảng gồm m hàng và n cột dùng để mô tả các tình huống cần nhiều giá trị", "Vô hướng luôn là số âm, ma trận luôn là số dương", "Ma trận chỉ có 1 phần tử duy nhất", "Không có sự khác biệt nào"], "c": 0},
+    {"id": 285, "q": "Khi sử dụng công cụ Fill để sao chép công thức trong Excel, nếu công thức chỉ dùng địa chỉ tương đối (ví dụ =A5+273), điều gì xảy ra ở các ô tiếp theo?", "o": ["Địa chỉ ô sẽ tự động cập nhật tương ứng theo từng hàng/cột (ví dụ A6, A7...)", "Địa chỉ ô luôn giữ nguyên là A5", "Excel báo lỗi #REF!", "Dữ liệu gốc bị xóa"], "c": 0},
+    {"id": 286, "q": "Trong giao diện mặc định của MATLAB (Section 15.1), cửa sổ nào là nơi người dùng nhập trực tiếp các biến và lệnh sau dấu nhắc >>?", "o": ["Current Folder Window", "Command Window", "Command History Window", "Figure Window"], "c": 1},
+    {"id": 287, "q": "Lệnh MATLAB x = 0:25:100 tạo ra kết quả là gì?", "o": ["Một số vô hướng bằng 100", "Một ma trận hàng gồm các giá trị: 0 25 50 75 100", "Một ma trận cột gồm 25 phần tử ngẫu nhiên", "Lỗi cú pháp vì có hai dấu hai chấm"], "c": 1},
+    {"id": 288, "q": "Trong MATLAB, nếu gõ count = 100 + 5*2 vào Command Window, giá trị của biến count là bao nhiêu?", "o": ["210", "110", "107", "1000"], "c": 1},
+    {"id": 289, "q": "Trong MATLAB, ký hiệu dấu ba chấm ... (ellipsis) ở cuối một dòng lệnh có ý nghĩa gì?", "o": ["Kết thúc chương trình ngay lập tức", "Dấu tiếp nối dòng (continuation marker), báo hiệu câu lệnh còn tiếp tục ở dòng dưới", "Ký hiệu chú thích (comment)", "Phép toán lũy thừa"], "c": 1},
+    {"id": 290, "q": "Trong MATLAB, sự khác biệt giữa phép toán A * B và A .* B (hoặc B .^ A) là gì?", "o": ["A * B là phép nhân ma trận thông thường, còn .* hoặc .^ là phép toán theo từng phần tử (element-by-element operation)", "Cả hai đều giống hệt nhau", ".* chỉ dùng cho số phức", "A * B là phép chia ma trận"], "c": 0},
+    {"id": 291, "q": "Hàm mean(Mass) và std(Mass) trong MATLAB (Table 15.7) lần lượt dùng để tính gì?", "o": ["Tổng và tích của mảng Mass", "Giá trị trung bình và độ lệch chuẩn của mảng Mass", "Giá trị lớn nhất và nhỏ nhất của mảng Mass", "Sắp xếp mảng theo thứ tự giảm dần"], "c": 1},
+    {"id": 292, "q": "Trong MATLAB, file chương trình có phần mở rộng .m (ví dụ For_Loop_Example.m) được gọi là gì và ký tự nào dùng để viết chú thích (comment) trong file đó?", "o": ["X-file; ký tự #", "M-file; ký tự %", "C-file; ký tự //", "B-file; ký tự '"], "c": 1},
+    {"id": 293, "q": "Cho đoạn mã MATLAB (Problem 15.36):i = 5;for k = 1:3:7 i = i + k;endvalue = iGiá trị cuối cùng của value là bao nhiêu?", "o": ["12", "17", "15", "8"], "c": 1},
+    {"id": 294, "q": "Cho đoạn mã MATLAB (Problem 15.38):i = 10;k = 2;while k < 4 i = i + k; k = k + 1;endvalue = iGiá trị cuối cùng của value là bao nhiêu?", "o": ["12", "15", "19", "10"], "c": 1},
+    {"id": 295, "q": "Trong MATLAB, toán tử quan hệ nào biểu thị phép so sánh \"khác nhau\" (not equal to) như trong Y(X ~= Y) (Problem 15.35)?", "o": ["!=", "<>", "~=", "=/="], "c": 2},
+    {"id": 296, "q": "Các lệnh MATLAB plot(x, y), title('...'), xlabel('...'), ylabel('...') dùng để làm gì?", "o": ["Giải phương trình vi phân", "Vẽ đồ thị y theo x, đặt tiêu đề cho đồ thị và đặt nhãn cho trục hoành, trục tung", "Nhập dữ liệu từ tệp Excel", "Tính định thức ma trận"], "c": 1},
+    {"id": 297, "q": "Trong bảng phép toán ma trận của MATLAB (Table 15.5), các lệnh A', inv(A), det(A) và \\ (matrix left division) lần lượt thực hiện phép toán nào?", "o": ["Chuyển vị (A'), Nghịch đảo (inv), Định thức (det), và Giải hệ phương trình tuyến tính bằng khử Gauss (\\)", "Đạo hàm, Tích phân, Giới hạn và Khai triển", "Cộng, Trừ, Nhân và Chia từng phần tử", "Vẽ đồ thị 2D, 3D, Contour và Histogram"], "c": 0},
+    {"id": 298, "q": "Nếu ma trận A = [3 1 0; 4 0 1] (2× 3) và B = [3; 1; 4] (3× 1), lệnh C = A * B cho kết quả là ma trận nào?", "o": ["[10; 16]", "[9 1 0; 12 0 4]", "Lỗi kích thước ma trận", "[10 16]"], "c": 0},
+    {"id": 299, "q": "Trong phần Toán học ký hiệu (Symbolic Mathematics — Table 15.14) của MATLAB, lệnh sym và solve(F1x) với F1x = sym('x^2 - 5*x + 6') thực hiện điều gì?", "o": ["Tạo hàm ký hiệu x² - 5x + 6 và giải tìm nghiệm x = 2 và x = 3", "Tính giá trị của hàm tại x = 0", "Vẽ đồ thị hình cột", "Chuyển đổi hàm sang Excel"], "c": 0},
+    {"id": 300, "q": "Trong Symbolic Mathematics của MATLAB (Table 15.14), hàm factor(Fx1) và expand(F3x) có chức năng gì?", "o": ["factor: phân tích đa thức thành nhân tử; expand: khai triển biểu thức (ví dụ (x+5)² → x² + 10x + 25)", "factor: tính giai thừa; expand: mở rộng cửa sổ đồ thị", "factor: tìm ước chung lớn nhất; expand: lưu file", "Cả hai đều dùng để giải hệ phương trình tuyến tính"], "c": 0}
+];
+ // APP STATE MANAGEMENT
+        let state = {
+            userAnswers: {},   // { [qId]: selectedOptIdx }
+            bookmarks: [],     // [qId]
+            wrongQuestions: [],// [qId]
+            isDarkMode: false,
+            currentTab: 'dashboard',
+            
+            // Practice State
+            practiceList: [],
+            practiceIdx: 0,
+            practiceStageIdx: 0,
+            isMarathon: false,
+
+            // Exam State
+            examQuestions: [],
+            examAnswers: {},   // { [examIdx]: selectedOptIdx }
+            examCurrentIdx: 0,
+            examTimer: null,
+            examTimeRemaining: 0,
+
+            // Search State
+            activeSearchFilter: 'all'
+        };
+
+        // LOAD AND SAVE LOCAL STORAGE
+        function loadState() {
+            const saved = localStorage.getItem('mln_343_quiz_state');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.userAnswers = parsed.userAnswers || {};
+                    state.bookmarks = parsed.bookmarks || [];
+                    state.wrongQuestions = parsed.wrongQuestions || [];
+                    state.isDarkMode = parsed.isDarkMode || false;
+                } catch(e) {}
+            }
+            if (state.isDarkMode) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-moon';
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('mln_343_quiz_state', JSON.stringify({
+                userAnswers: state.userAnswers,
+                bookmarks: state.bookmarks,
+                wrongQuestions: state.wrongQuestions,
+                isDarkMode: state.isDarkMode
+            }));
+            updateDashboardStats();
+        }
+
+        // NAVIGATION TABS
+        function switchTab(tabId) {
+            state.currentTab = tabId;
+
+            document.getElementById('tab-dashboard').classList.add('hidden');
+            document.getElementById('tab-quiz').classList.add('hidden');
+            document.getElementById('tab-exam-setup').classList.add('hidden');
+            document.getElementById('tab-exam-play').classList.add('hidden');
+            document.getElementById('tab-search').classList.add('hidden');
+
+            // Reset Nav Styles
+            ['dashboard', 'exam', 'search'].forEach(name => {
+                const btn = document.getElementById(`nav-${name}`);
+                if (btn) {
+                    btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-indigo-600';
+                }
+            });
+
+            if (tabId === 'dashboard') {
+                document.getElementById('tab-dashboard').classList.remove('hidden');
+                document.getElementById('nav-dashboard').className = 'px-4 py-2 rounded-lg text-sm font-semibold transition bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400';
+                renderStages();
+                updateDashboardStats();
+            } else if (tabId === 'quiz') {
+                document.getElementById('tab-quiz').classList.remove('hidden');
+            } else if (tabId === 'exam-setup') {
+                document.getElementById('tab-exam-setup').classList.remove('hidden');
+                document.getElementById('nav-exam').className = 'px-4 py-2 rounded-lg text-sm font-semibold transition bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400';
+            } else if (tabId === 'exam-play') {
+                document.getElementById('tab-exam-play').classList.remove('hidden');
+            } else if (tabId === 'search') {
+                document.getElementById('tab-search').classList.remove('hidden');
+                document.getElementById('nav-search').className = 'px-4 py-2 rounded-lg text-sm font-semibold transition bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400';
+                filterQuestions();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // DARK MODE TOGGLE
+        function toggleDarkMode() {
+            state.isDarkMode = !state.isDarkMode;
+            const icon = document.getElementById('theme-icon');
+            if (state.isDarkMode) {
+                document.documentElement.classList.add('dark');
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                document.documentElement.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon';
+            }
+            saveState();
+        }
+
+        // RESET DATA
+        function confirmResetData() {
+            if (confirm('Bạn có chắc chắn muốn xóa toàn bộ tiến độ làm bài, câu đánh dấu và câu hay làm sai không?')) {
+                state.userAnswers = {};
+                state.bookmarks = [];
+                state.wrongQuestions = [];
+                saveState();
+                switchTab('dashboard');
+                alert('Đã xóa sạch tiến độ thành công!');
+            }
+        }
+
+        // UPDATE DASHBOARD STATS
+        function updateDashboardStats() {
+            document.getElementById('stat-total-q').textContent = quizData.length;
+            document.getElementById('stat-done-q').textContent = Object.keys(state.userAnswers).length;
+            document.getElementById('stat-bookmark-q').textContent = state.bookmarks.length;
+            document.getElementById('stat-wrong-q').textContent = state.wrongQuestions.length;
+        }
+
+        // STAGES RENDERING (14 STAGES - 25 QUESTIONS PER STAGE)
+        function renderStages() {
+            const container = document.getElementById('stages-grid');
+            container.innerHTML = '';
+
+            const stageSize = 25;
+            const totalStages = Math.ceil(quizData.length / stageSize);
+
+            for (let i = 0; i < totalStages; i++) {
+                const startIdx = i * stageSize;
+                const endIdx = Math.min(startIdx + stageSize, quizData.length);
+                const stageQuestions = quizData.slice(startIdx, endIdx);
+
+                let answeredCount = 0;
+                stageQuestions.forEach(q => {
+                    if (state.userAnswers.hasOwnProperty(q.id)) answeredCount++;
+                });
+
+                const percent = Math.round((answeredCount / stageQuestions.length) * 100);
+
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 hover:border-indigo-500 transition cursor-pointer flex flex-col justify-between';
+                card.onclick = () => startStage(i);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Chặng ${i + 1}</span>
+                            <span class="text-xs text-slate-400 font-medium">${answeredCount}/${stageQuestions.length} câu</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Chặng ${i + 1} (Câu ${stageQuestions[0].id} - ${stageQuestions[stageQuestions.length - 1].id})</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Luyện tập ${stageQuestions.length} câu trắc nghiệm chuẩn.</p>
+                    </div>
+                    <div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden mb-3">
+                            <div class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: ${percent}%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                            <span>${answeredCount > 0 ? 'Tiếp tục học' : 'Bắt đầu làm'}</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        // START STAGE OR MARATHON
+        function startStage(stageIdx) {
+            state.isMarathon = false;
+            state.practiceStageIdx = stageIdx;
+            const start = stageIdx * 25;
+            const end = Math.min(start + 25, quizData.length);
+            state.practiceList = quizData.slice(start, end);
+            state.practiceIdx = 0;
+
+            document.getElementById('quiz-stage-title').textContent = `Chặng ${stageIdx + 1}`;
+            switchTab('quiz');
+            renderPracticeQuestion();
+        }
+
+        function startMarathon() {
+            state.isMarathon = true;
+            state.practiceList = [...quizData];
+            state.practiceIdx = 0;
+
+            document.getElementById('quiz-stage-title').textContent = `🔥 Chế độ Marathon`;
+            switchTab('quiz');
+            renderPracticeQuestion();
+        }
+
+        // RENDER PRACTICE QUESTION
+        function renderPracticeQuestion() {
+            const q = state.practiceList[state.practiceIdx];
+            if (!q) return;
+
+            document.getElementById('quiz-progress-text').textContent = `Câu ${state.practiceIdx + 1} / ${state.practiceList.length}`;
+            const percent = Math.round(((state.practiceIdx + 1) / state.practiceList.length) * 100);
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            document.getElementById('quiz-q-badge').textContent = `Câu ${q.id}`;
+            document.getElementById('quiz-q-text').textContent = `${q.id}. ${q.q.replace(/^Câu \d+:\s*/, '')}`;
+
+            // Score Calculation
+            let currentScore = 0;
+            state.practiceList.forEach(item => {
+                if (state.userAnswers.hasOwnProperty(item.id) && state.userAnswers[item.id] === item.c) {
+                    currentScore += 10;
+                }
+            });
+            document.getElementById('quiz-score').textContent = currentScore;
+
+            // Bookmark Star Button Status
+            const bmBtn = document.getElementById('btn-bookmark-current');
+            if (state.bookmarks.includes(q.id)) {
+                bmBtn.className = 'w-10 h-10 rounded-xl border border-amber-300 bg-amber-50 text-amber-500 transition flex items-center justify-center';
+            } else {
+                bmBtn.className = 'w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700 text-slate-400 hover:text-amber-500 transition flex items-center justify-center';
+            }
+
+            // Options List
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            const expBox = document.getElementById('quiz-explanation');
+            expBox.classList.add('hidden');
+
+            const isAnswered = state.userAnswers.hasOwnProperty(q.id);
+
+            q.o.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn w-full p-4 text-left rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-between group`;
+                
+                const letter = String.fromCharCode(65 + optIdx);
+
+                if (isAnswered) {
+                    btn.disabled = true;
+                    const selectedOpt = state.userAnswers[q.id];
+                    if (optIdx === q.c) {
+                        btn.className = `option-btn w-full p-4 text-left rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-bold text-sm flex items-center justify-between`;
+                        btn.innerHTML = `<span class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">${letter}</span> <span>${optText}</span></span> <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+                    } else if (optIdx === selectedOpt) {
+                        btn.className = `option-btn w-full p-4 text-left rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 font-bold text-sm flex items-center justify-between`;
+                        btn.innerHTML = `<span class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs font-bold">${letter}</span> <span>${optText}</span></span> <i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+                    } else {
+                        btn.innerHTML = `<span class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold">${letter}</span> <span>${optText}</span></span>`;
+                    }
+                } else {
+                    btn.onclick = () => selectPracticeOption(optIdx);
+                    btn.innerHTML = `<span class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold group-hover:border-indigo-500 group-hover:text-indigo-600">${letter}</span> <span>${optText}</span></span>`;
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            if (isAnswered) {
+                expBox.classList.remove('hidden');
+                document.getElementById('quiz-explanation-text').textContent = `Đáp án đúng là: ${String.fromCharCode(65 + q.c)}. ${q.o[q.c]}`;
+            }
+
+            document.getElementById('btn-prev-q').disabled = (state.practiceIdx === 0);
+        }
+
+        function selectPracticeOption(optIdx) {
+            const q = state.practiceList[state.practiceIdx];
+            state.userAnswers[q.id] = optIdx;
+
+            if (optIdx !== q.c) {
+                if (!state.wrongQuestions.includes(q.id)) {
+                    state.wrongQuestions.push(q.id);
+                }
+            } else {
+                state.wrongQuestions = state.wrongQuestions.filter(id => id !== q.id);
+            }
+
+            saveState();
+            renderPracticeQuestion();
+        }
+
+        function toggleBookmarkCurrent() {
+            const q = state.practiceList[state.practiceIdx];
+            if (!q) return;
+
+            if (state.bookmarks.includes(q.id)) {
+                state.bookmarks = state.bookmarks.filter(id => id !== q.id);
+            } else {
+                state.bookmarks.push(q.id);
+            }
+            saveState();
+            renderPracticeQuestion();
+        }
+
+        function navigatePractice(dir) {
+            const newIdx = state.practiceIdx + dir;
+            if (newIdx >= 0 && newIdx < state.practiceList.length) {
+                state.practiceIdx = newIdx;
+                renderPracticeQuestion();
+            }
+        }
+
+        // EXAM MODE LOGIC
+        function startExam() {
+            const qCount = parseInt(document.getElementById('exam-q-count').value);
+            const timeLimitMin = parseInt(document.getElementById('exam-time-limit').value);
+
+            // Shuffle and slice questions
+            const shuffled = [...quizData].sort(() => 0.5 - Math.random());
+            state.examQuestions = shuffled.slice(0, Math.min(qCount, quizData.length));
+            state.examAnswers = {};
+            state.examCurrentIdx = 0;
+            state.examTimeRemaining = timeLimitMin * 60;
+
+            if (state.examTimer) clearInterval(state.examTimer);
+            state.examTimer = setInterval(updateExamTimer, 1000);
+
+            switchTab('exam-play');
+            renderExamQuestion();
+        }
+
+        function updateExamTimer() {
+            state.examTimeRemaining--;
+            if (state.examTimeRemaining <= 0) {
+                clearInterval(state.examTimer);
+                submitExam();
+                alert('Hết giờ làm bài!');
+                return;
+            }
+            const min = Math.floor(state.examTimeRemaining / 60);
+            const sec = state.examTimeRemaining % 60;
+            document.getElementById('exam-timer').textContent = `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        function renderExamQuestion() {
+            const q = state.examQuestions[state.examCurrentIdx];
+            if (!q) return;
+
+            document.getElementById('exam-progress-counter').textContent = `Câu ${state.examCurrentIdx + 1} / ${state.examQuestions.length}`;
+            document.getElementById('exam-q-badge').textContent = `Câu hệ thống #${q.id}`;
+            document.getElementById('exam-q-text').textContent = `${state.examCurrentIdx + 1}. ${q.q.replace(/^Câu \d+:\s*/, '')}`;
+
+            const container = document.getElementById('exam-options');
+            container.innerHTML = '';
+
+            q.o.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                const isSelected = state.examAnswers[state.examCurrentIdx] === optIdx;
+                
+                let borderStyle = isSelected ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 font-bold' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40';
+
+                btn.className = `option-btn w-full p-4 text-left rounded-xl border-2 ${borderStyle} text-sm text-slate-700 dark:text-slate-200 flex items-center justify-between`;
+                btn.onclick = () => {
+                    state.examAnswers[state.examCurrentIdx] = optIdx;
+                    renderExamQuestion();
+                };
+
+                const letter = String.fromCharCode(65 + optIdx);
+                btn.innerHTML = `<span class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-600'} flex items-center justify-center text-xs font-bold">${letter}</span> <span>${optText}</span></span>`;
+                container.appendChild(btn);
+            });
+        }
+
+        function navigateExam(dir) {
+            const newIdx = state.examCurrentIdx + dir;
+            if (newIdx >= 0 && newIdx < state.examQuestions.length) {
+                state.examCurrentIdx = newIdx;
+                renderExamQuestion();
+            }
+        }
+
+        function openExamGrid() {
+            const container = document.getElementById('exam-grid-container');
+            container.innerHTML = '';
+
+            state.examQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                const isAnswered = state.examAnswers.hasOwnProperty(idx);
+                const isCurrent = (idx === state.examCurrentIdx);
+
+                let bg = 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+                if (isCurrent) bg = 'bg-indigo-600 text-white ring-2 ring-indigo-400';
+                else if (isAnswered) bg = 'bg-emerald-600 text-white';
+
+                btn.className = `w-10 h-10 rounded-xl text-xs font-bold transition flex items-center justify-center ${bg}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    state.examCurrentIdx = idx;
+                    closeExamGrid();
+                    renderExamQuestion();
+                };
+                container.appendChild(btn);
+            });
+
+            document.getElementById('modal-exam-grid').classList.remove('hidden');
+        }
+
+        function closeExamGrid() {
+            document.getElementById('modal-exam-grid').classList.add('hidden');
+        }
+
+        function confirmSubmitExam() {
+            if (confirm('Bạn có chắc chắn muốn nộp bài thi thử không?')) {
+                submitExam();
+            }
+        }
+
+        function submitExam() {
+            if (state.examTimer) clearInterval(state.examTimer);
+
+            let correctCount = 0;
+            state.examQuestions.forEach((q, idx) => {
+                if (state.examAnswers[idx] === q.c) correctCount++;
+            });
+
+            const percent = Math.round((correctCount / state.examQuestions.length) * 100);
+            document.getElementById('exam-final-score').textContent = `${correctCount}/${state.examQuestions.length}`;
+            document.getElementById('exam-final-percent').textContent = `${percent}%`;
+
+            document.getElementById('modal-exam-result').classList.remove('hidden');
+
+            if (percent >= 80) {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            }
+        }
+
+        function closeResultModal() {
+            document.getElementById('modal-exam-result').classList.add('hidden');
+            switchTab('dashboard');
+        }
+
+        // SEARCH & BANK FILTERING
+        function setSearchFilter(filter) {
+            state.activeSearchFilter = filter;
+            ['all', 'wrong', 'bookmark', 'unattempted'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (btn) {
+                    if (f === filter) btn.className = 'px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold';
+                    else btn.className = 'px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold';
+                }
+            });
+            filterQuestions();
+        }
+
+        function filterQuestions() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const container = document.getElementById('search-results-list');
+            container.innerHTML = '';
+
+            const numQuery = parseInt(query);
+
+            const filtered = quizData.filter(q => {
+                // Filter tag
+                if (state.activeSearchFilter === 'wrong' && !state.wrongQuestions.includes(q.id)) return false;
+                if (state.activeSearchFilter === 'bookmark' && !state.bookmarks.includes(q.id)) return false;
+                if (state.activeSearchFilter === 'unattempted' && state.userAnswers.hasOwnProperty(q.id)) return false;
+
+                // Query text / number
+                if (!query) return true;
+                if (!isNaN(numQuery) && q.id === numQuery) return true;
+                return q.q.toLowerCase().includes(query) || q.o.some(opt => opt.toLowerCase().includes(query));
+            }).slice(0, 40);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center text-slate-400 py-10 text-sm">Không tìm thấy câu hỏi phù hợp.</div>`;
+                return;
+            }
+
+            filtered.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 space-y-3';
+                
+                const isBookmarked = state.bookmarks.includes(q.id);
+                const isWrong = state.wrongQuestions.includes(q.id);
+                const userAns = state.userAnswers[q.id];
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2.5 py-1 rounded-lg">Câu ${q.id}</span>
+                        <div class="flex items-center gap-2">
+                            ${isWrong ? '<span class="text-xs bg-rose-100 dark:bg-rose-950 text-rose-600 font-bold px-2 py-0.5 rounded-md">Hay sai ❌</span>' : ''}
+                            ${isBookmarked ? '<span class="text-amber-500">⭐</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="font-bold text-slate-900 dark:text-white text-sm">${q.q}</div>
+                    <div class="text-xs text-emerald-700 dark:text-emerald-400 font-bold"><i class="fa-solid fa-check mr-1"></i> Đáp án đúng: ${String.fromCharCode(65 + q.c)}. ${q.o[q.c]}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // INITIALIZE APP
+        window.onload = () => {
+            loadState();
+            renderStages();
+            updateDashboardStats();
+        };
+    </script>
+</body>
+</html>
